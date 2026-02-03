@@ -10,9 +10,12 @@ import ProtocolProfileDrawer from "./components/ProtocolProfileDrawer";
 import SankeyByCategory from "./components/SankeyByCategory";
 import SankeyGlobal from "./components/SankeyGlobal";
 import ScatterMcapVsRevenue from "./components/ScatterMcapVsRevenue";
+import ScatterRevenueVsHoldersShare from "./components/ScatterRevenueVsHoldersShare";
+import ScatterRevenueVsTakeRate from "./components/ScatterRevenueVsTakeRate";
 import ScatterTakeRateVsPR from "./components/ScatterTakeRateVsPR";
 import ScatterTokenMcapVsRevenue from "./components/ScatterTokenMcapVsRevenue";
 import ScatterTokenPRGrowth from "./components/ScatterTokenPRGrowth";
+import TopNav from "./components/TopNav";
 import TokenTable from "./components/TokenTable";
 import Trend from "./components/Trend";
 import { CATEGORY_ORDER } from "./lib/categories";
@@ -54,6 +57,7 @@ export default function App() {
 
   return (
     <div className="container">
+      <TopNav />
       <Hero
         status={api.status}
         asOf={api.status === "ready" ? api.data.asOf : null}
@@ -153,12 +157,25 @@ export default function App() {
             <div className="sectionTitleRow">
               <h2 className="sectionTitle">Valuation vs Revenue</h2>
               <p className="muted small" style={{ margin: 0 }}>
-                Market cap vs rolling 1y revenue (log–log) + multiples guides.
+                Market cap (DefiLlama metadata when available) vs rolling 1y revenue (log–log) + multiples guides.
               </p>
             </div>
             <div className="grid2">
               <ScatterMcapVsRevenue points={api.data.scatter.points} activeCategories={activeCategories} />
               <ScatterTakeRateVsPR points={api.data.scatter.points} activeCategories={activeCategories} />
+            </div>
+          </div>
+
+          <div className="section">
+            <div className="sectionTitleRow">
+              <h2 className="sectionTitle">Revenue Drivers</h2>
+              <p className="muted small" style={{ margin: 0 }}>
+                Capture efficiency and tokenholder share vs scale (protocol‑level, 1y).
+              </p>
+            </div>
+            <div className="grid2">
+              <ScatterRevenueVsTakeRate points={api.data.scatter.points} activeCategories={activeCategories} />
+              <ScatterRevenueVsHoldersShare points={api.data.scatter.points} activeCategories={activeCategories} />
             </div>
           </div>
 

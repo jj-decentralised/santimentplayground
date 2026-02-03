@@ -73,6 +73,27 @@ export default function ProtocolProfileDrawer({ slug, onClose }: Props) {
     };
   }, [profile]);
 
+  const volumeHighlights = useMemo(() => {
+    if (profile.status !== "ready") return [];
+    const pipelines = profile.data?.pipelines ?? [];
+    const find = (id: string) => pipelines.find((p) => p.id === id);
+    const items = [
+      { id: "dex_volume", label: "DEX Volume" },
+      { id: "derivatives_volume", label: "Derivatives Volume" },
+      { id: "options_volume", label: "Options Volume" },
+    ]
+      .map(({ id, label }) => {
+        const p = find(id);
+        const t30 = Number(p?.totals?.["30d"] ?? 0);
+        const t1y = Number(p?.totals?.["1y"] ?? 0);
+        if (!Number.isFinite(t30) && !Number.isFinite(t1y)) return null;
+        if (t30 <= 0 && t1y <= 0) return null;
+        return { label, t30, t1y };
+      })
+      .filter((x): x is { label: string; t30: number; t1y: number } => Boolean(x));
+    return items;
+  }, [profile]);
+
   const seriesOption = useMemo(() => {
     if (profile.status !== "ready") return null;
     const s = profile.data?.series;
@@ -504,6 +525,25 @@ export default function ProtocolProfileDrawer({ slug, onClose }: Props) {
                 <div className="kpiLabel">Treasury (1y)</div>
                 <div className="kpiValue">{formatUsd(totals.treasury1y)}</div>
                 <div className="kpiSub">P/R: {header?.marketCap && totals.rev1y > 0 ? formatNumber(header.marketCap / totals.rev1y) : "—"}</div>
+              </div>
+              <div className="card cardPad">
+                <div className="kpiLabel">Active Volume</div>
+                {volumeHighlights.length ? (
+                  <div style={{ marginTop: 8, display: "grid", gap: 6 }}>
+                    {volumeHighlights.map((v) => (
+                      <div key={v.label}>
+                        <div style={{ fontWeight: 800 }}>{v.label}</div>
+                        <div className="muted small">
+                          {v.t30 > 0 ? `${formatUsd(v.t30)} (30d)` : "—"} · {v.t1y > 0 ? `${formatUsd(v.t1y)} (1y)` : "—"}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="muted small" style={{ marginTop: 10 }}>
+                    No volume pipelines available.
+                  </div>
+                )}
               </div>
             </div>
 

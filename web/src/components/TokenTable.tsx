@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import type { TokenRow } from "../lib/types";
 import { formatNumber, formatPct, formatUsd } from "../lib/format";
 
-type SortKey = "revenue_1y" | "marketCap" | "pr" | "pf" | "takeRate_1y" | "growth_annualized";
+type SortKey = "revenue_1y" | "marketCap" | "pr" | "pf" | "takeRate_1y" | "growth_annualized" | "undervalueScore";
 
 type Props = {
   tokens: TokenRow[];
@@ -45,6 +45,7 @@ export default function TokenTable({ tokens, activeCategories }: Props) {
                 ["pf", "P/F"],
                 ["takeRate_1y", "Take-rate"],
                 ["growth_annualized", "Momentum"],
+                ["undervalueScore", "Value Signal"],
               ] as const
             ).map(([k, label]) => (
               <button
@@ -81,6 +82,7 @@ export default function TokenTable({ tokens, activeCategories }: Props) {
               <th className="num">P/R</th>
               <th className="num">P/F</th>
               <th className="num">Momentum</th>
+              <th className="num">Value Signal</th>
             </tr>
           </thead>
           <tbody>
@@ -110,6 +112,9 @@ export default function TokenTable({ tokens, activeCategories }: Props) {
                 <td className="num">{t.pf ? formatNumber(t.pf) : "—"}</td>
                 <td className="num">
                   {Number.isFinite(t.growth_annualized) ? formatNumber(t.growth_annualized) : "—"}
+                </td>
+                <td className="num">
+                  {Number.isFinite(t.undervalueScore) ? formatNumber(t.undervalueScore as number) : "—"}
                 </td>
               </tr>
             ))}

@@ -63,6 +63,48 @@ a {
   padding: 34px 20px 96px;
 }
 
+.topNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 18px;
+}
+
+.navBrand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 18px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.navLink {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.navLinkActive {
+  color: var(--accent);
+  border-color: rgba(29, 78, 216, 0.35);
+  background: rgba(29, 78, 216, 0.1);
+}
+
 .hero {
   padding: 18px 0 16px;
   border-bottom: 1px solid var(--rule);
@@ -76,6 +118,25 @@ a {
   line-height: 0.96;
   font-weight: 700;
   margin: 0;
+}
+
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.6vw, 48px);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pageSubtitle {
+  margin: 12px 0 0;
+  max-width: 74ch;
+  color: color-mix(in oklab, var(--muted) 92%, var(--fg));
+  font-weight: 450;
+  line-height: 1.58;
+  font-size: 17px;
+  text-wrap: balance;
 }
 
 .subtitle {
@@ -279,6 +340,32 @@ a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.leaderList {
+  display: grid;
+  gap: 8px;
+}
+
+.leaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.leaderRowClickable {
+  cursor: pointer;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.leaderRowClickable:hover {
+  background: rgba(29, 78, 216, 0.06);
+  border-color: rgba(29, 78, 216, 0.2);
+}
+
 @media (max-width: 980px) {
   .grid2 {
     grid-template-columns: 1fr;
@@ -287,10 +374,15 @@ a {
 
 .table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 13px;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
+  border: 1px solid var(--borderSoft);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  overflow: hidden;
 }
 
 .table th,
@@ -303,7 +395,7 @@ a {
 }
 
 .table tbody tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(247, 241, 229, 0.35);
 }
 
 .table tbody tr:hover {
@@ -317,11 +409,15 @@ a {
   text-transform: uppercase;
   color: var(--muted);
   font-variant-caps: all-small-caps;
-  background: rgba(251, 251, 248, 0.8);
+  background: rgba(247, 241, 229, 0.7);
   backdrop-filter: blur(8px);
   position: sticky;
   top: 0;
   z-index: 1;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .table td.num,

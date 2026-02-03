@@ -12,14 +12,21 @@ export default function Methodology({ notes }: { notes: string[] }) {
         <div>
           <div style={{ fontWeight: 900 }}>Valuation scatter</div>
           <div className="muted small" style={{ marginTop: 6 }}>
-            Market cap is joined from CoinGecko when available, otherwise DefiLlama’s protocol market cap field if present.
-            Multiples are simple ratios: P/R and P/F using rolling 1y totals (category premiums use denominator‑weighted averages + medians).
+            Market cap uses DefiLlama’s protocol market cap field when present. Multiples are simple ratios: P/R and P/F using
+            rolling 1y totals (category premiums use denominator‑weighted averages + medians).
           </div>
         </div>
         <div>
           <div style={{ fontWeight: 900 }}>Token grouping</div>
           <div className="muted small" style={{ marginTop: 6 }}>
-            Tokens aggregate multiple products (spot, perps, aggregators) using shared CoinGecko IDs when available, otherwise symbols.
+            Tokens aggregate multiple products (spot, perps, aggregators) using overrides first, then DefiLlama gecko_id, symbols, and
+            normalized protocol names.
+          </div>
+        </div>
+        <div>
+          <div style={{ fontWeight: 900 }}>Value signal</div>
+          <div className="muted small" style={{ marginTop: 6 }}>
+            Heuristic score that rewards low P/R and high momentum + take‑rate. Used for ranking screens only; not investment advice.
           </div>
         </div>
         <div>

@@ -191,7 +191,7 @@ export default function CategoryInsights({ insights }: Props) {
         <div className="card cardPad">
           <div className="kpiLabel">Undervalued Token Screen</div>
           <div className="muted small" style={{ marginTop: 6 }}>
-            Lowest P/R among tokens with ≥$5M annual revenue (sorted ascending), including momentum and take‑rate signals.
+            Composite value signal (low P/R + momentum + take‑rate) for tokens with ≥$5M annual revenue.
           </div>
           {insights.undervaluedTokens.length ? (
             <div className="insightGrid" style={{ marginTop: 12 }}>
@@ -203,9 +203,13 @@ export default function CategoryInsights({ insights }: Props) {
                       {t.tokenName} {t.symbol ? `(${t.symbol.toUpperCase()})` : ""}
                     </div>
                     <div className="muted small">
-                      P/R {t.pr ? formatNumber(t.pr) : "—"} · P/F {t.pf ? formatNumber(t.pf) : "—"} · Revenue {formatUsd(t.revenue_1y)}
+                      Signal {Number.isFinite(t.score) ? formatNumber(t.score as number) : "—"} · P/R{" "}
+                      {t.pr ? formatNumber(t.pr) : "—"} · P/F{" "}
+                      {t.pf ? formatNumber(t.pf) : "—"} · Revenue {formatUsd(t.revenue_1y)}
                     </div>
-                    <div className="muted small">Momentum {formatNumber(t.growth_annualized)} · Take‑rate {formatPct(t.takeRate_1y)}</div>
+                    <div className="muted small">
+                      Momentum {formatNumber(t.growth_annualized)} · Take‑rate {formatPct(t.takeRate_1y)}
+                    </div>
                   </div>
                 </div>
               ))}

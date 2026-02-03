@@ -17,32 +17,42 @@ export default function ScatterTokenPRGrowth({ tokens, activeCategories }: Props
       .filter((t) => typeof t.growth_annualized === "number" && Number.isFinite(t.growth_annualized));
   }, [tokens, activeCategories]);
 
-  const series = useMemo(() => {
+  const { series, legendItems } = useMemo(() => {
     const byCategory = new Map<string, TokenRow[]>();
     for (const p of filtered) {
       const arr = byCategory.get(p.category) ?? [];
       arr.push(p);
       byCategory.set(p.category, arr);
     }
-    return [...byCategory.entries()].map(([cat, pts]) => ({
+    const legendItems = [...byCategory.keys()];
+    const series = [...byCategory.entries()].map(([cat, pts]) => ({
       type: "scatter",
       name: cat,
       data: pts.map((p) => [p.growth_annualized, p.pr, p]),
       symbolSize: 8,
       itemStyle: { color: categoryColor(cat), opacity: 0.86, borderColor: "rgba(15, 23, 42, 0.18)", borderWidth: 1 },
     }));
+    return { series, legendItems };
   }, [filtered]);
 
   const option = useMemo(() => {
     return {
       animation: false,
       grid: { left: 70, right: 18, top: 18, bottom: 52 },
-      legend: { bottom: 6, type: "scroll" },
+      legend: legendItems.length
+        ? {
+            bottom: 6,
+            data: legendItems,
+            textStyle: { color: "#5B6475", fontWeight: 700, fontSize: 10 },
+            itemWidth: 10,
+            itemHeight: 10,
+          }
+        : { show: false },
       xAxis: {
         type: "value",
         min: 0,
         axisLabel: { formatter: (v: number) => formatNumber(v) },
-        name: "Revenue Momentum (30d annualized / 1y)",
+        name: "Revenue Momentum (30d/1y)",
         nameLocation: "middle",
         nameGap: 34,
       },
@@ -65,12 +75,13 @@ export default function ScatterTokenPRGrowth({ tokens, activeCategories }: Props
             `<div>P/R: <b>${sp.pr ? formatNumber(sp.pr) : "—"}</b></div>`,
             `<div>Revenue (1y): <b>${formatUsd(sp.revenue_1y)}</b></div>`,
             `<div>Take-rate: <b>${formatPct(sp.takeRate_1y)}</b></div>`,
+            `<div>Value signal: <b>${Number.isFinite(sp.undervalueScore) ? formatNumber(sp.undervalueScore as number) : "—"}</b></div>`,
           ].join("");
         },
       },
       series,
     };
-  }, [series]);
+  }, [series, legendItems]);
 
   return (
     <div className="card cardPad" style={{ height: 360 }}>
@@ -81,4 +92,3 @@ export default function ScatterTokenPRGrowth({ tokens, activeCategories }: Props
     </div>
   );
 }
-

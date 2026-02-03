@@ -35,7 +35,7 @@ export default function ScatterMcapVsRevenue({ points, activeCategories }: Props
     return { xMin: xMin * 0.9, xMax: xMax * 1.1, yMin: yMin * 0.9, yMax: yMax * 1.1 };
   }, [filtered]);
 
-  const series = useMemo(() => {
+  const { series, legendItems } = useMemo(() => {
     const byCategory = new Map<string, ScatterPoint[]>();
     for (const p of filtered) {
       const arr = byCategory.get(p.category) ?? [];
@@ -43,6 +43,7 @@ export default function ScatterMcapVsRevenue({ points, activeCategories }: Props
       byCategory.set(p.category, arr);
     }
 
+    const legendItems = [...byCategory.keys()];
     const scatterSeries = [...byCategory.entries()].map(([cat, pts]) => ({
       type: "scatter",
       name: cat,
@@ -94,18 +95,22 @@ export default function ScatterMcapVsRevenue({ points, activeCategories }: Props
       tooltip: { show: false },
     }));
 
-    return [...lineSeries, ...scatterSeries, ...highlightSeries];
+    return { series: [...lineSeries, ...scatterSeries, ...highlightSeries], legendItems };
   }, [filtered, xMin, xMax]);
 
   const option = useMemo(() => {
     return {
       animation: false,
       grid: { left: 70, right: 18, top: 18, bottom: 52 },
-      legend: {
-        bottom: 6,
-        textStyle: { color: "#5B6475", fontFamily: "Inter", fontWeight: 700 },
-        type: "scroll",
-      },
+      legend: legendItems.length
+        ? {
+            bottom: 6,
+            data: legendItems,
+            textStyle: { color: "#5B6475", fontFamily: "Inter", fontWeight: 700, fontSize: 10 },
+            itemWidth: 10,
+            itemHeight: 10,
+          }
+        : { show: false },
       xAxis: {
         type: "log",
         min: xMin,
@@ -113,7 +118,7 @@ export default function ScatterMcapVsRevenue({ points, activeCategories }: Props
         axisLabel: { color: "#5B6475", fontFamily: "Inter", fontWeight: 700, formatter: (v: number) => formatUsd(v) },
         axisLine: { lineStyle: { color: "#E7E9F0" } },
         splitLine: { lineStyle: { color: "#EEF0F5" } },
-        name: "Annual Revenue (1y)",
+        name: "Revenue (1y)",
         nameLocation: "middle",
         nameGap: 34,
         nameTextStyle: { color: "#5B6475", fontFamily: "Inter", fontWeight: 800 },
@@ -152,7 +157,7 @@ export default function ScatterMcapVsRevenue({ points, activeCategories }: Props
       },
       series,
     };
-  }, [series, xMin, xMax, yMin, yMax]);
+  }, [series, legendItems, xMin, xMax, yMin, yMax]);
 
   return (
     <div className="card cardPad" style={{ height: 360 }}>

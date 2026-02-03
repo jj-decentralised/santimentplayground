@@ -1,4 +1,5 @@
 import { classify, type Category } from "./classify";
+import { CATEGORY_OVERRIDES, TOKEN_OVERRIDES } from "./overrides";
 
 export type WindowKey = "24h" | "7d" | "30d" | "1y" | "allTime";
 
@@ -55,6 +56,7 @@ export type TokenRow = {
   revenue_30d: number;
   revenue_30d_annualized: number;
   growth_annualized: number;
+  undervalueScore?: number | null;
 };
 
 export type ScatterPoint = {
@@ -64,6 +66,9 @@ export type ScatterPoint = {
   revenue_1y: number;
   fees_1y: number;
   takeRate_1y: number;
+  holdersRevenue_1y: number;
+  holdersShare_1y: number;
+  supplyShare_1y: number;
   marketCap?: number | null;
   pr?: number | null;
   pf?: number | null;
@@ -126,6 +131,7 @@ export type Insights = {
     revenue_1y: number;
     growth_annualized: number;
     takeRate_1y: number;
+    score: number | null;
   }>;
 };
 
@@ -176,6 +182,40 @@ function slugifyName(name: string): string {
     .replace(/['"]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+function normalizeTokenName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/\b(v[0-9]+|version\s*\d+)\b/g, " ")
+    .replace(/\b(perps?|perpetuals?|spot|aggregator|exchange|dex|amm|pool|vault|staking|lending)\b/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function mapDefillamaCategory(raw?: string | null): Category | null {
+  if (!raw) return null;
+  const c = raw.toLowerCase();
+  if (c.includes("stable") || c.includes("rwa") || c.includes("cdp")) return "Stablecoin/RWA";
+  if (c.includes("layer 1") || c.includes("layer 2") || c.includes("l1") || c.includes("l2") || c.includes("rollup") || c.includes("chain")) {
+    return "L1/L2";
+  }
+  if (c.includes("dex") || c.includes("swap") || c.includes("amm") || c.includes("aggregator")) return "DEX";
+  if (c.includes("deriv") || c.includes("perp") || c.includes("options") || c.includes("futures")) return "Derivatives";
+  if (c.includes("lend") || c.includes("borrow") || c.includes("credit") || c.includes("money market")) return "Lending";
+  if (c.includes("staking") || c.includes("restaking") || c.includes("lst")) return "Staking/LST";
+  if (c.includes("bridge") || c.includes("oracle") || c.includes("infra") || c.includes("interoperability")) return "Infra";
+  if (c.includes("nft") || c.includes("gaming") || c.includes("game")) return "NFT/Gaming";
+  return null;
+}
+
+function resolveCategory(meta: ProtocolMeta | undefined, slug: string): Category {
+  const override = CATEGORY_OVERRIDES[slug];
+  if (override) return override;
+  const fromDefi = mapDefillamaCategory(meta?.defillamaCategory ?? null);
+  if (fromDefi) return fromDefi;
+  return classify(slug);
 }
 
 export function buildMetaBySlug(protocolsPayload: any): Map<string, ProtocolMeta> {
@@ -367,7 +407,6 @@ export function buildPayload(params: {
   revenueRaw: any;
   holdersRaw: any;
   protocolsRaw: any;
-  marketCapsByGeckoId?: Record<string, number>;
   topN?: number;
 }): CryptoMetricsPayload {
   const nowIso = new Date().toISOString();
@@ -382,14 +421,7 @@ export function buildPayload(params: {
   const notes: string[] = [];
   notes.push("DefiLlama: overview/fees (dailyFees, dailyRevenue, dailyHoldersRevenue) + protocols.");
   if (process.env.DEFILLAMA_API_KEY) notes.push("DefiLlama pro key-in-path configured (with public fallback).");
-  const joinedMcap = params.marketCapsByGeckoId && Object.keys(params.marketCapsByGeckoId).length > 0;
-  if (process.env.COINGECKO_API_KEY && joinedMcap) {
-    notes.push("CoinGecko market caps joined via /coins/markets (top-N by revenue).");
-  } else if (process.env.COINGECKO_API_KEY && !joinedMcap) {
-    notes.push("CoinGecko key set but market cap join failed/returned empty; using DefiLlama fallback when present.");
-  } else {
-    notes.push("CoinGecko API key missing; market cap joins may be partial (DefiLlama fallback only).");
-  }
+  notes.push("Market caps use DefiLlama protocol metadata (mcap) when available.");
 
   const windows: WindowKey[] = ["24h", "7d", "30d", "1y", "allTime"];
   const windowTotals: CryptoMetricsPayload["windows"] = {
@@ -435,7 +467,7 @@ export function buildPayload(params: {
       supplySidePlusOtherTotal += supplySidePlusOther;
       treasuryTotal += treasury;
 
-      const category = classify(slug);
+      const category = resolveCategory(metaBySlug.get(slug), slug);
       const prev = catAgg.get(category) ?? { fees: 0, revenue: 0, holdersRevenue: 0, supplySidePlusOther: 0, treasury: 0 };
       prev.fees += fees;
       prev.revenue += revenue;
@@ -500,16 +532,14 @@ export function buildPayload(params: {
   for (const slug of topSlugs) {
     const meta = metaBySlug.get(slug);
     const name = meta?.name ?? revBySlug.get(slug)?.name ?? feesBySlug.get(slug)?.name ?? slug;
-    const cat = classify(slug);
+    const cat = resolveCategory(meta, slug);
 
     const revenue_1y = revBySlug.get(slug)?.windows["1y"] ?? 0;
     const fees_1y = feesBySlug.get(slug)?.windows["1y"] ?? 0;
     const holdersRevenue_1y = holdersBySlug.get(slug)?.windows["1y"] ?? 0;
     const takeRate_1y = safeDiv(revenue_1y, fees_1y);
 
-    const geckoId = meta?.geckoId ?? null;
-    const mcapFromCg = geckoId ? params.marketCapsByGeckoId?.[geckoId] : undefined;
-    const marketCap = typeof mcapFromCg === "number" && Number.isFinite(mcapFromCg) ? mcapFromCg : meta?.mcap ?? null;
+    const marketCap = meta?.mcap ?? null;
 
     const pr = marketCap && marketCap > 0 && revenue_1y > 0 ? marketCap / revenue_1y : null;
     const pf = marketCap && marketCap > 0 && fees_1y > 0 ? marketCap / fees_1y : null;
@@ -540,6 +570,9 @@ export function buildPayload(params: {
       revenue_1y,
       fees_1y,
       takeRate_1y,
+      holdersRevenue_1y,
+      holdersShare_1y: safeDiv(holdersRevenue_1y, revenue_1y),
+      supplyShare_1y: safeDiv(Math.max(fees_1y - revenue_1y, 0), fees_1y),
       marketCap,
       pr,
       pf,
@@ -553,6 +586,13 @@ export function buildPayload(params: {
     const meta = metaBySlug.get(row.slug);
     const symbol = meta?.symbol;
     if (symbol) symbolCounts.set(symbol, (symbolCounts.get(symbol) ?? 0) + 1);
+  }
+
+  const nameCounts = new Map<string, number>();
+  for (const row of protocols) {
+    const meta = metaBySlug.get(row.slug);
+    const nameKey = normalizeTokenName(meta?.name ?? row.name);
+    if (nameKey) nameCounts.set(nameKey, (nameCounts.get(nameKey) ?? 0) + 1);
   }
 
   const tokenMap = new Map<
@@ -572,23 +612,28 @@ export function buildPayload(params: {
       revenue_30d: number;
       marketCapCandidates: number[];
       primaryRevenue: number;
+      fixedName?: string;
     }
   >();
 
   for (const row of protocols) {
     const meta = metaBySlug.get(row.slug);
-    const symbol = meta?.symbol ?? null;
+    const override = TOKEN_OVERRIDES[row.slug];
+    const symbol = override?.symbol ?? meta?.symbol ?? null;
     const symbolKey = symbol && (symbolCounts.get(symbol) ?? 0) > 1 ? `symbol:${symbol}` : null;
-    const tokenKey = meta?.geckoId || symbolKey || row.slug;
+    const nameKey = normalizeTokenName(meta?.name ?? row.name);
+    const nameGroupKey = nameKey && (nameCounts.get(nameKey) ?? 0) > 1 ? `name:${nameKey}` : null;
+    const tokenKey = override?.tokenKey || meta?.geckoId || symbolKey || nameGroupKey || row.slug;
     const existing = tokenMap.get(tokenKey);
     const revenue30d = revBySlug.get(row.slug)?.windows["30d"] ?? 0;
+    const rowCategory = override?.category ?? row.category;
     if (!existing) {
       const categories = new Map<string, number>();
-      categories.set(row.category, row.revenue_1y);
+      categories.set(rowCategory, row.revenue_1y);
       tokenMap.set(tokenKey, {
         tokenKey,
-        tokenName: row.name,
-        symbol: meta?.symbol ?? null,
+        tokenName: override?.tokenName ?? row.name,
+        symbol: symbol ?? null,
         geckoId: meta?.geckoId ?? null,
         protocols: [{ slug: row.slug, name: row.name }],
         categories,
@@ -600,6 +645,7 @@ export function buildPayload(params: {
         revenue_30d: revenue30d,
         marketCapCandidates: row.marketCap && row.marketCap > 0 ? [row.marketCap] : [],
         primaryRevenue: row.revenue_1y,
+        fixedName: override?.tokenName ?? undefined,
       });
       continue;
     }
@@ -610,10 +656,10 @@ export function buildPayload(params: {
     existing.treasury_1y += Math.max(row.revenue_1y - row.holdersRevenue_1y, 0);
     existing.supplySidePlusOther_1y += Math.max(row.fees_1y - row.revenue_1y, 0);
     existing.revenue_30d += revenue30d;
-    existing.categories.set(row.category, (existing.categories.get(row.category) ?? 0) + row.revenue_1y);
+    existing.categories.set(rowCategory, (existing.categories.get(rowCategory) ?? 0) + row.revenue_1y);
     if (row.marketCap && row.marketCap > 0) existing.marketCapCandidates.push(row.marketCap);
-    if (row.revenue_1y > existing.primaryRevenue) {
-      existing.tokenName = row.name;
+    if (!existing.fixedName && row.revenue_1y > existing.primaryRevenue) {
+      existing.tokenName = override?.tokenName ?? row.name;
       existing.primaryRevenue = row.revenue_1y;
     }
   }
@@ -621,14 +667,17 @@ export function buildPayload(params: {
   const tokens: TokenRow[] = [...tokenMap.values()].map((t) => {
     const categories = [...t.categories.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
     const category = categories[0] ?? "Other";
-    const marketCapFromCg = t.geckoId ? params.marketCapsByGeckoId?.[t.geckoId] : undefined;
     const fallbackCap = t.marketCapCandidates.length ? Math.max(...t.marketCapCandidates) : null;
-    const marketCap = typeof marketCapFromCg === "number" && Number.isFinite(marketCapFromCg) ? marketCapFromCg : fallbackCap;
+    const marketCap = fallbackCap;
     const takeRate = safeDiv(t.revenue_1y, t.fees_1y);
     const revenueAnnualized = t.revenue_30d * 12;
     const growth = t.revenue_1y > 0 ? revenueAnnualized / t.revenue_1y : 0;
     const pr = marketCap && marketCap > 0 && t.revenue_1y > 0 ? marketCap / t.revenue_1y : null;
     const pf = marketCap && marketCap > 0 && t.fees_1y > 0 ? marketCap / t.fees_1y : null;
+    const signal =
+      pr && pr > 0
+        ? (1 / pr) * (0.35 + Math.min(Math.max(growth, 0), 4)) * (0.4 + Math.min(Math.max(takeRate, 0), 1))
+        : null;
     return {
       tokenKey: t.tokenKey,
       tokenName: t.tokenName,
@@ -649,12 +698,13 @@ export function buildPayload(params: {
       revenue_30d: t.revenue_30d,
       revenue_30d_annualized: revenueAnnualized,
       growth_annualized: growth,
+      undervalueScore: signal,
     };
   });
 
   tokens.sort((a, b) => b.revenue_1y - a.revenue_1y);
 
-  notes.push("Token view groups protocols by gecko_id when available, otherwise by symbol or slug.");
+  notes.push("Token view groups protocols by overrides, gecko_id when available, otherwise by symbol, normalized name, or slug.");
   notes.push(`Category premiums use protocol-level P/R and P/F from top ${topSlugs.length} revenue protocols with market cap data when available.`);
 
   const byCategory1y = windowTotals["1y"].byCategory;
@@ -760,8 +810,8 @@ export function buildPayload(params: {
   };
 
   const undervaluedTokens = tokens
-    .filter((t) => (t.revenue_1y ?? 0) >= 5_000_000 && t.pr && t.pr > 0)
-    .sort((a, b) => (a.pr ?? 0) - (b.pr ?? 0))
+    .filter((t) => (t.revenue_1y ?? 0) >= 5_000_000 && t.undervalueScore && t.undervalueScore > 0)
+    .sort((a, b) => (b.undervalueScore ?? 0) - (a.undervalueScore ?? 0))
     .slice(0, 12)
     .map((t) => ({
       tokenKey: t.tokenKey,
@@ -773,6 +823,7 @@ export function buildPayload(params: {
       revenue_1y: t.revenue_1y,
       growth_annualized: t.growth_annualized,
       takeRate_1y: t.takeRate_1y,
+      score: t.undervalueScore ?? null,
     }));
 
   const insights: Insights = {

@@ -37,7 +37,7 @@ export default function ScatterTokenMcapVsRevenue({ tokens, activeCategories }: 
     return { xMin: xMin * 0.9, xMax: xMax * 1.1, yMin: yMin * 0.9, yMax: yMax * 1.1 };
   }, [filtered]);
 
-  const series = useMemo(() => {
+  const { series, legendItems } = useMemo(() => {
     const byCategory = new Map<string, TokenRow[]>();
     for (const p of filtered) {
       const arr = byCategory.get(p.category) ?? [];
@@ -45,6 +45,7 @@ export default function ScatterTokenMcapVsRevenue({ tokens, activeCategories }: 
       byCategory.set(p.category, arr);
     }
 
+    const legendItems = [...byCategory.keys()];
     const scatterSeries = [...byCategory.entries()].map(([cat, pts]) => ({
       type: "scatter",
       name: cat,
@@ -67,20 +68,28 @@ export default function ScatterTokenMcapVsRevenue({ tokens, activeCategories }: 
       tooltip: { show: false },
     }));
 
-    return [...lineSeries, ...scatterSeries];
+    return { series: [...lineSeries, ...scatterSeries], legendItems };
   }, [filtered, xMin, xMax]);
 
   const option = useMemo(() => {
     return {
       animation: false,
-      grid: { left: 70, right: 18, top: 18, bottom: 52 },
-      legend: { bottom: 6, type: "scroll" },
+      grid: { left: 70, right: 18, top: 18, bottom: 48 },
+      legend: legendItems.length
+        ? {
+            bottom: 6,
+            data: legendItems,
+            textStyle: { color: "#5B6475", fontFamily: "Inter", fontWeight: 700, fontSize: 10 },
+            itemWidth: 10,
+            itemHeight: 10,
+          }
+        : { show: false },
       xAxis: {
         type: "log",
         min: xMin,
         max: xMax,
         axisLabel: { formatter: (v: number) => formatUsd(v) },
-        name: "Token Revenue (1y)",
+        name: "Revenue (1y)",
         nameLocation: "middle",
         nameGap: 34,
       },
@@ -89,7 +98,7 @@ export default function ScatterTokenMcapVsRevenue({ tokens, activeCategories }: 
         min: yMin,
         max: yMax,
         axisLabel: { formatter: (v: number) => formatUsd(v) },
-        name: "Token Market Cap",
+        name: "Market Cap",
         nameLocation: "middle",
         nameGap: 50,
       },
@@ -109,7 +118,7 @@ export default function ScatterTokenMcapVsRevenue({ tokens, activeCategories }: 
       },
       series,
     };
-  }, [series, xMin, xMax, yMin, yMax]);
+  }, [series, legendItems, xMin, xMax, yMin, yMax]);
 
   return (
     <div className="card cardPad" style={{ height: 360 }}>
@@ -120,4 +129,3 @@ export default function ScatterTokenMcapVsRevenue({ tokens, activeCategories }: 
     </div>
   );
 }
-

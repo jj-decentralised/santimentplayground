@@ -64,6 +64,7 @@ export type TokenRow = {
   revenue_30d: number;
   revenue_30d_annualized: number;
   growth_annualized: number;
+  undervalueScore?: number | null;
 };
 
 export type ScatterPoint = {
@@ -73,6 +74,9 @@ export type ScatterPoint = {
   revenue_1y: number;
   fees_1y: number;
   takeRate_1y: number;
+  holdersRevenue_1y: number;
+  holdersShare_1y: number;
+  supplyShare_1y: number;
   marketCap?: number | null;
   pr?: number | null;
   pf?: number | null;
@@ -135,6 +139,7 @@ export type Insights = {
     revenue_1y: number;
     growth_annualized: number;
     takeRate_1y: number;
+    score: number | null;
   }>;
 };
 

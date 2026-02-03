@@ -1,5 +1,4 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { fetchMarketCapsByIds } from "./_lib/coingecko";
 import { fetchSummaryFees } from "./_lib/defillama";
 import { buildProtocolPipelines } from "./_lib/pipelines";
 import { parseBreakdownSeries, parseSeries, utcDateKey } from "./_lib/series";
@@ -129,16 +128,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     })();
 
     const geckoId = typeof fees?.gecko_id === "string" ? fees.gecko_id : typeof revenue?.gecko_id === "string" ? revenue.gecko_id : null;
-    let marketCapFromCg: number | null = null;
-    if (process.env.COINGECKO_API_KEY && geckoId) {
-      try {
-        const caps = await fetchMarketCapsByIds([geckoId], "usd");
-        marketCapFromCg = typeof caps[geckoId] === "number" ? caps[geckoId] : null;
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        warnings.push(`coingecko: ${msg}`);
-      }
-    }
 
     const meta = fees ?? revenue ?? holders ?? Object.values(byType)[0];
 
@@ -168,8 +157,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       methodology: meta?.methodology ?? null,
       availableDataTypes: Object.keys(seriesByType).filter((k) => (seriesByType[k]?.length ?? 0) > 0),
       totals: totalsByType,
-      marketCap: marketCapFromCg ?? marketCap,
-      marketCapSource: marketCapFromCg ? "coingecko" : marketCap ? "defillama" : "none",
+      marketCap: marketCap,
+      marketCapSource: marketCap ? "defillama" : "none",
       series: {
         ...derived,
         byType: seriesByType,
@@ -182,6 +171,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       notes: [
         "DefiLlama summary endpoint: /summary/fees/{protocol}?dataType=… (daily series).",
         "Derived series: supplySidePlusOther = max(fees - revenue, 0); treasury = max(revenue - holdersRevenue, 0).",
+        marketCap ? "Market cap from DefiLlama metadata when available." : null,
         skipped.length ? `Some dataTypes unavailable for this protocol: ${skipped.join(", ")}.` : null,
         warnings.length ? `Warnings: ${warnings.slice(0, 3).join(" | ")}.` : null,
       ],
