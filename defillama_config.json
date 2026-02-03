@@ -1,0 +1,19 @@
+{
+  "date_from": "utc_today-29d",
+  "date_to": "utc_today",
+  "top_n": 100,
+  "universe_size": 200,
+  "base_currency": "usd",
+  "exclude_stablecoins": true,
+  "coingecko": {
+  "rate_limit_per_minute": 30,
+  "concurrency": 3
+  },
+  "defillama": {
+    "rate_limit_per_minute": 900,
+    "concurrency": 10
+  },
+  "output_dir": "output/defillama_reports",
+  "cache_dir": "data/cache",
+  "data_dir": "data/defillama"
+}

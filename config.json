@@ -1,0 +1,19 @@
+{
+  "top_n": 100,
+  "rank_metric": "marketcap_usd",
+  "date_from": "utc_now-365d",
+  "date_to": "utc_now",
+  "interval": "1d",
+  "metrics": {
+    "price": ["daily_closing_price_usd"],
+    "marketcap_volume": ["marketcap_usd", "volume_usd"],
+    "activity": ["daily_active_addresses", "transaction_volume"],
+    "network_growth": ["network_growth"],
+    "supply_holders": ["circulation", "active_holders_distribution_1_to_10"],
+    "exchange_flows": ["exchange_inflow", "exchange_outflow"],
+    "whale": ["whale_transaction_count_100k_usd_to_inf"],
+    "social": ["social_volume_total", "social_dominance_total"],
+    "dev": ["dev_activity"]
+  },
+  "output_excel": "output/santiment_econ_dashboard.xlsx"
+}

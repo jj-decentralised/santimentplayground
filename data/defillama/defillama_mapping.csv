@@ -1,0 +1,201 @@
+coin_id,coin_symbol,coin_name,defillama_type,defillama_id,match_method
+bitcoin,btc,Bitcoin,protocol,bitcoin,name
+ethereum,eth,Ethereum,protocol,ethereum,name
+binancecoin,bnb,BNB,protocol,binance-smart-chain,symbol
+ripple,xrp,XRP,chain,XRPL,chain_symbol
+solana,sol,Solana,protocol,solana,name
+tron,trx,TRON,protocol,tron,symbol+name
+staked-ether,steth,Lido Staked Ether,,,unmatched
+dogecoin,doge,Dogecoin,protocol,dogecoin,symbol+name
+figure-heloc,figr_heloc,Figure Heloc,,,unmatched
+whitebit,wbt,WhiteBIT Coin,protocol,whitebit,symbol
+cardano,ada,Cardano,protocol,cardano,symbol+name
+bitcoin-cash,bch,Bitcoin Cash,chain,Bitcoincash,chain_name
+wrapped-steth,wsteth,Wrapped stETH,,,unmatched
+wrapped-bitcoin,wbtc,Wrapped Bitcoin,,,unmatched
+binance-bridged-usdt-bnb-smart-chain,bsc-usd,Binance Bridged USDT (BNB Smart Chain),,,unmatched
+hyperliquid,hype,Hyperliquid,protocol,hyperliquid-bridge,symbol
+wrapped-beacon-eth,wbeth,Wrapped Beacon ETH,,,unmatched
+leo-token,leo,LEO Token,,,unmatched
+wrapped-eeth,weeth,Wrapped eETH,,,unmatched
+canton-network,cc,Canton,,,unmatched
+monero,xmr,Monero,,,unmatched
+chainlink,link,Chainlink,protocol,chainlink-requests,symbol
+coinbase-wrapped-btc,cbbtc,Coinbase Wrapped BTC,,,unmatched
+stellar,xlm,Stellar,chain,Stellar,chain_name
+weth,weth,WETH,,,unmatched
+zcash,zec,Zcash,,,unmatched
+litecoin,ltc,Litecoin,protocol,litecoin,symbol+name
+usdt0,usdt0,USDT0,protocol,usdt0,name
+sui,sui,Sui,chain,Sui,chain_name
+avalanche-2,avax,Avalanche,protocol,avalanche,name
+susds,susds,sUSDS,,,unmatched
+shiba-inu,shib,Shiba Inu,protocol,shibex,symbol
+hedera-hashgraph,hbar,Hedera,protocol,hedera,symbol+name
+ethena-staked-usde,susde,Ethena Staked USDe,,,unmatched
+world-liberty-financial,wlfi,World Liberty Financial,,,unmatched
+the-open-network,ton,Toncoin,protocol,ton,symbol
+crypto-com-chain,cro,Cronos,chain,Cronos,chain_name
+rain,rain,Rain,protocol,rain,symbol+name
+memecore,m,MemeCore,protocol,mantis,symbol
+polkadot,dot,Polkadot,protocol,acala-liquid-staking,symbol
+uniswap,uni,Uniswap,protocol,uniswap-v3,symbol
+mantle,mnt,Mantle,chain,Mantle,chain_name
+bitget-token,bgb,Bitget Token,,,unmatched
+aave,aave,Aave,protocol,aave-v3,symbol
+bittensor,tao,Bittensor,protocol,bittensor,symbol+name
+okb,okb,OKB,,,unmatched
+pepe,pepe,Pepe,,,unmatched
+blackrock-usd-institutional-digital-liquidity-fund,buidl,BlackRock USD Institutional Digital Liquidity Fund,protocol,blackrock-buidl,symbol
+hashnote-usyc,usyc,Circle USYC,protocol,circle-usyc,name
+htx-dao,htx,HTX DAO,,,unmatched
+jupiter-perpetuals-liquidity-provider-token,jlp,Jupiter Perpetuals Liquidity Provider Token,,,unmatched
+near,near,NEAR Protocol,protocol,near,symbol
+ethereum-classic,etc,Ethereum Classic,chain,EthereumClassic,chain_name
+jito-staked-sol,jitosol,Jito Staked SOL,,,unmatched
+pump-fun,pump,Pump.fun,protocol,pump.fun,name
+syrupusdc,syrupusdc,syrupUSDC,,,unmatched
+internet-computer,icp,Internet Computer,protocol,internet-computer,symbol+name
+aster-2,aster,Aster,protocol,aster-asbnb,symbol
+sky,sky,Sky,protocol,sky-lending,symbol
+kelp-dao-restaked-eth,rseth,Kelp DAO Restaked ETH,,,unmatched
+binance-peg-weth,weth,Binance-Peg WETH,,,unmatched
+pi-network,pi,Pi Network,,,unmatched
+wrapped-solana,sol,Wrapped SOL,protocol,solana-farm,symbol
+ondo-finance,ondo,Ondo,protocol,ondo-yield-assets,symbol
+binance-bridged-usdc-bnb-smart-chain,usdc,Binance Bridged USDC (BNB Smart Chain),,,unmatched
+kucoin-shares,kcs,KuCoin,protocol,kucoin,name
+polygon-ecosystem-token,pol,POL (ex-MATIC),protocol,polygon-bridge-&-staking,symbol
+wbnb,wbnb,Wrapped BNB,protocol,wrapped-bnb,name
+hash-2,hash,Provenance Blockchain,protocol,bethash,symbol
+myx-finance,myx,MYX Finance,protocol,myx-finance,symbol+name
+gatechain-token,gt,Gate,protocol,gate,symbol+name
+worldcoin-wld,wld,Worldcoin,protocol,worldcoin,symbol+name
+ethena,ena,Ethena,protocol,ethena-usde,symbol
+binance-staked-sol,bnsol,Binance Staked SOL,protocol,binance-staked-sol,name
+official-trump,trump,Official Trump,protocol,official-trump,symbol+name
+quant-network,qnt,Quant,,,unmatched
+cosmos,atom,Cosmos Hub,chain,CosmosHub,chain_name
+aptos,apt,Aptos,protocol,aptos,name
+rocket-pool-eth,reth,Rocket Pool ETH,,,unmatched
+algorand,algo,Algorand,chain,Algorand,chain_name
+lombard-staked-btc,lbtc,Lombard Staked BTC,,,unmatched
+kaspa,kas,Kaspa,,,unmatched
+bridged-usdc-polygon-pos-bridge,usdc.e,Polygon Bridged USDC (Polygon PoS),,,unmatched
+ignition-fbtc,fbtc,Function FBTC,protocol,function-fbtc,name
+kinetic-staked-hype,khype,Kinetiq Staked HYPE,,,unmatched
+flare-networks,flr,Flare,protocol,flare,symbol+name
+render-token,render,Render,,,unmatched
+superstate-short-duration-us-government-securities-fund-ustb,ustb,Superstate Short Duration U.S. Government Securities Fund (USTB),,,unmatched
+syrupusdt,syrupusdt,syrupUSDT,,,unmatched
+filecoin,fil,Filecoin,protocol,filecoin,symbol+name
+midnight-3,night,Midnight,,,unmatched
+nexo,nexo,NEXO,protocol,nexo,symbol+name
+arbitrum,arb,Arbitrum,protocol,arbitrum,name
+wrappedm-by-m0,wm,WrappedM by M0,,,unmatched
+vechain,vet,VeChain,chain,VeChain,chain_name
+janus-henderson-anemoy-aaa-clo-fund,jaaa,Janus Henderson Anemoy AAA CLO Fund,,,unmatched
+xdce-crowd-sale,xdc,XDC Network,chain,XDC,chain_symbol
+morpho,morpho,Morpho,protocol,morpho-v1,symbol
+ondo-us-dollar-yield,usdy,Ondo US Dollar Yield,,,unmatched
+ousg,ousg,OUSG,,,unmatched
+mantle-staked-ether,meth,Mantle Staked Ether,,,unmatched
+eutbl,eutbl,Spiko EU T-Bills Money Market Fund,,,unmatched
+solv-btc,solvbtc,Solv Protocol BTC,,,unmatched
+polygon-pos-bridged-dai-polygon-pos,dai,Polygon PoS Bridged DAI (Polygon POS),,,unmatched
+jupiter-exchange-solana,jup,Jupiter,protocol,jupiter-perpetual-exchange,symbol
+bonk,bonk,Bonk,,,unmatched
+liquid-staked-ethereum,lseth,Liquid Staked ETH,,,unmatched
+usdai,usdai,USDai,protocol,usd-ai,name
+beldex,bdx,Beldex,protocol,blindex,symbol
+arbitrum-bridged-wbtc-arbitrum-one,wbtc,Arbitrum Bridged WBTC (Arbitrum One),,,unmatched
+clbtc,clbtc,clBTC,,,unmatched
+sei-network,sei,Sei,protocol,sei,symbol+name
+wrapped-flare,wflr,Wrapped Flare,,,unmatched
+janus-henderson-anemoy-treasury-fund,jtrsy,Janus Henderson Anemoy Treasury Fund,,,unmatched
+dash,dash,Dash,chain,Dash,chain_name
+l2-standard-bridged-weth-base,weth,L2 Standard Bridged WETH (Base),,,unmatched
+blockstack,stx,Stacks,chain,Stacks,chain_name
+stakewise-v3-oseth,oseth,StakeWise Staked ETH,,,unmatched
+pancakeswap-token,cake,PancakeSwap,protocol,pancakeswap-amm,symbol
+binance-peg-xrp,xrp,Binance-Peg XRP,chain,XRPL,chain_symbol
+renzo-restaked-eth,ezeth,Renzo Restaked ETH,,,unmatched
+tezos,xtz,Tezos,protocol,tezos,symbol+name
+jupiter-staked-sol,jupsol,Jupiter Staked SOL,protocol,jupiter-staked-sol,name
+stable-2,stable,​​Stable,protocol,stable,name
+story-2,ip,Story,protocol,story,symbol+name
+pudgy-penguins,pengu,Pudgy Penguins,protocol,pudgy-penguins,symbol+name
+tbtc,tbtc,tBTC,protocol,tbtc,name
+fasttoken,ftn,Fasttoken,protocol,fast-token,symbol+name
+arbitrum-bridged-weth-arbitrum-one,weth,Arbitrum Bridged WETH (Arbitrum One),,,unmatched
+chiliz,chz,Chiliz,chain,Chiliz,chain_name
+optimism,op,Optimism,chain,Optimism,chain_name
+c8ntinuum,ctm,c8ntinuum,,,unmatched
+lighter,lit,Lighter,protocol,timeless-finance,symbol
+virtual-protocol,virtual,Virtuals Protocol,protocol,virtuals-protocol,symbol+name
+curve-dao-token,crv,Curve DAO,protocol,curve-dex,symbol
+fetch-ai,fet,Artificial Superintelligence Alliance,,,unmatched
+resolv-wstusr,wstusr,Resolv wstUSR,,,unmatched
+gteth,gteth,GTETH,,,unmatched
+lorenzo-wrapped-bitcoin,enzobtc,Lorenzo Wrapped Bitcoin,,,unmatched
+doublezero,2z,DoubleZero,protocol,doublezero-staked-sol,symbol
+steakhouse-usdc-morpho-vault,steakusdc,Steakhouse USDC Morpho Vault,,,unmatched
+just,jst,JUST,protocol,justlend,symbol
+layerzero,zro,LayerZero,protocol,layerzero,symbol+name
+injective-protocol,inj,Injective,protocol,injective,name
+ether-fi-liquid-eth,liquideth,Ether.Fi Liquid ETH,,,unmatched
+aerodrome-finance,aero,Aerodrome Finance,protocol,aerodrome-slipstream,symbol
+sun-token,sun,Sun Token,protocol,sunswap-v2,symbol
+kaia,kaia,Kaia,chain,Kaia,chain_name
+syrup,syrup,Maple Finance,protocol,maple,symbol
+sbtc-2,sbtc,sBTC,,,unmatched
+lido-dao,ldo,Lido DAO,protocol,lido,symbol
+msol,msol,Marinade Staked SOL,,,unmatched
+ether-fi,ethfi,Ether.fi,protocol,ether.fi-stake,symbol
+bittorrent,btt,BitTorrent,chain,Bittorrent,chain_name
+apenft,nft,AINFT,,,unmatched
+floki,floki,FLOKI,protocol,flokifi-locker,symbol
+savings-usdd,susdd,Savings USDD,,,unmatched
+coinbase-wrapped-staked-eth,cbeth,Coinbase Wrapped Staked ETH,protocol,coinbase-wrapped-staked-eth,name
+celestia,tia,Celestia,protocol,celestia,symbol+name
+decred,dcr,Decred,,,unmatched
+the-graph,grt,The Graph,protocol,the-graph,symbol+name
+staked-aave,stkaave,Staked Aave,,,unmatched
+iota,iota,IOTA,chain,IOTA,chain_name
+stader-ethx,ethx,Stader ETHx,,,unmatched
+bitcoin-cash-sv,bsv,Bitcoin SV,,,unmatched
+gnosis,gno,Gnosis,chain,Gnosis,chain_name
+ether-fi-staked-eth,eeth,ether.fi Staked ETH,,,unmatched
+jasmycoin,jasmy,JasmyCoin,,,unmatched
+starknet,strk,Starknet,chain,Starknet,chain_name
+bitcoin-avalanche-bridged-btc-b,btc.b,Avalanche Bridged BTC (Avalanche),,,unmatched
+telcoin,tel,Telcoin,protocol,telcoin,symbol+name
+pyth-network,pyth,Pyth Network,protocol,pyth-network,symbol+name
+wrapped-apecoin,wape,Wrapped ApeCoin,,,unmatched
+conflux-token,cfx,Conflux,chain,Conflux,chain_name
+spx6900,spx,SPX6900,,,unmatched
+river,river,River,protocol,river-omni-cdp,symbol
+trust-wallet-token,twt,Trust Wallet,protocol,trust-wallet,symbol+name
+olympus,ohm,Olympus,protocol,olympus-dao,symbol
+binance-peg-dogecoin,doge,Binance-Peg Dogecoin,protocol,dogecoin,symbol
+newton-project,ab,AB,chain,AB,chain_name
+undeads-games,uds,Undeads Games,,,unmatched
+the-sandbox,sand,The Sandbox,protocol,the-sandbox,symbol+name
+axie-infinity,axs,Axie Infinity,protocol,axie-infinity,symbol+name
+ethereum-name-service,ens,Ethereum Name Service,protocol,ens,symbol
+wrapped-hype,whype,Wrapped HYPE,,,unmatched
+kite-2,kite,Kite,protocol,lets-get-hai,symbol
+wrapped-stx-velar,wstx,Wrapped STX (Velar),,,unmatched
+unit-bitcoin,ubtc,Unit Bitcoin,,,unmatched
+dogwifcoin,wif,dogwifhat,,,unmatched
+sentient,sent,Sentient,,,unmatched
+pendle,pendle,Pendle,protocol,pendle,symbol+name
+susdai,susdai,Staked USDai,,,unmatched
+zksync,zk,ZKsync,protocol,zksync-era,symbol
+kraken-wrapped-btc,kbtc,Kraken Wrapped BTC,,,unmatched
+adi-token,adi,ADI,,,unmatched
+staked-cap-usd,stcusd,Staked Cap USD,,,unmatched
+mimblewimblecoin,mwc,MimbleWimbleCoin,,,unmatched
+gate-wrapped-btc,gtbtc,Gate Wrapped BTC,,,unmatched
+astherus-staked-bnb,asbnb,Aster Staked BNB,,,unmatched
+benqi-liquid-staked-avax,savax,BENQI Liquid Staked AVAX,,,unmatched

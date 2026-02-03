@@ -1,0 +1,3258 @@
+{
+  "date_range": {
+    "min": "2025-02-01",
+    "max": "2026-01-31"
+  },
+  "windows": {
+    "30d": {
+      "days": 30,
+      "start": "2026-01-02",
+      "end": "2026-01-31",
+      "totals": {
+        "fees": 820807506.0,
+        "revenue": 598472637.0
+      },
+      "concentration": {
+        "fees": {
+          "top5_share": 0.7952272100689098,
+          "top10_share": 0.9232006986544297,
+          "hhi": 0.37492337174238055,
+          "gini": 0.898572277348344
+        },
+        "revenue": {
+          "top5_share": 0.9648683787693371,
+          "top10_share": 0.9873610963436579,
+          "hhi": 0.6837641766168308,
+          "gini": 0.948752175820408
+        }
+      },
+      "category_totals": {
+        "fees": {
+          "L1/L2": 66108605.0,
+          "Stablecoin/RWA": 530612391.0,
+          "Other": 33458163.0,
+          "Infra": 456393.0,
+          "DEX": 47689217.0,
+          "Lending": 58543910.0,
+          "Staking/LST": 83938827.0
+        },
+        "revenue": {
+          "Stablecoin/RWA": 496145553.0,
+          "L1/L2": 32293381.0,
+          "Other": 32982280.0,
+          "DEX": 9067846.0,
+          "Lending": 20201003.0,
+          "Staking/LST": 7782574.0
+        }
+      },
+      "top_fees": [
+        [
+          "tether",
+          492616932.0
+        ],
+        [
+          "lido",
+          62426086.0
+        ],
+        [
+          "sky-lending",
+          33803092.0
+        ],
+        [
+          "uniswap-v3",
+          32821129.0
+        ],
+        [
+          "pump.fun",
+          31061224.0
+        ],
+        [
+          "solana",
+          29435139.0
+        ],
+        [
+          "tron",
+          28406028.0
+        ],
+        [
+          "ethena-usde",
+          23236921.0
+        ],
+        [
+          "morpho-v1",
+          15241188.0
+        ],
+        [
+          "maple",
+          8722324.0
+        ],
+        [
+          "doublezero-staked-sol",
+          8198407.0
+        ],
+        [
+          "binance-staked-sol",
+          6999719.0
+        ],
+        [
+          "bitcoin",
+          6755344.0
+        ],
+        [
+          "aerodrome-slipstream",
+          6009799.0
+        ],
+        [
+          "curve-dex",
+          6003589.0
+        ],
+        [
+          "ondo-yield-assets",
+          4981498.0
+        ],
+        [
+          "blackrock-buidl",
+          4909203.0
+        ],
+        [
+          "coinbase-wrapped-staked-eth",
+          3170116.0
+        ],
+        [
+          "jupiter-staked-sol",
+          3144499.0
+        ],
+        [
+          "tether-gold",
+          2313689.0
+        ],
+        [
+          "pancakeswap-amm",
+          2245724.0
+        ],
+        [
+          "usd-ai",
+          1934291.0
+        ],
+        [
+          "virtuals-protocol",
+          1070285.0
+        ],
+        [
+          "justlend",
+          722391.0
+        ],
+        [
+          "arbitrum",
+          720314.0
+        ]
+      ],
+      "top_revenue": [
+        [
+          "tether",
+          492616932.0
+        ],
+        [
+          "pump.fun",
+          31061224.0
+        ],
+        [
+          "tron",
+          28406028.0
+        ],
+        [
+          "sky-lending",
+          19120531.0
+        ],
+        [
+          "lido",
+          6242608.0
+        ],
+        [
+          "aerodrome-slipstream",
+          6009799.0
+        ],
+        [
+          "solana",
+          2665667.0
+        ],
+        [
+          "tether-gold",
+          2313689.0
+        ],
+        [
+          "uniswap-v3",
+          1401836.0
+        ],
+        [
+          "virtuals-protocol",
+          1070285.0
+        ],
+        [
+          "maple",
+          986816.0
+        ],
+        [
+          "curve-dex",
+          768128.0
+        ],
+        [
+          "pancakeswap-amm",
+          718630.0
+        ],
+        [
+          "arbitrum",
+          708034.0
+        ],
+        [
+          "binance-staked-sol",
+          657162.0
+        ],
+        [
+          "doublezero-staked-sol",
+          452308.0
+        ],
+        [
+          "injective",
+          411232.0
+        ],
+        [
+          "blackrock-buidl",
+          409638.0
+        ],
+        [
+          "ethena-usde",
+          380687.0
+        ],
+        [
+          "coinbase-wrapped-staked-eth",
+          317011.0
+        ],
+        [
+          "avalanche",
+          291571.0
+        ],
+        [
+          "usd-ai",
+          251471.0
+        ],
+        [
+          "crvusd",
+          173136.0
+        ],
+        [
+          "jupiter-aggregator",
+          169453.0
+        ],
+        [
+          "near",
+          125439.0
+        ]
+      ]
+    },
+    "90d": {
+      "days": 90,
+      "start": "2025-11-03",
+      "end": "2026-01-31",
+      "totals": {
+        "fees": 2860456097.0,
+        "revenue": 2168503529.0
+      },
+      "concentration": {
+        "fees": {
+          "top5_share": 0.8269273265479523,
+          "top10_share": 0.9312430184800701,
+          "hhi": 0.4350860539485747,
+          "gini": 0.9093586638353452
+        },
+        "revenue": {
+          "top5_share": 0.9725583836022431,
+          "top10_share": 0.9899866789656491,
+          "hhi": 0.7413793560432266,
+          "gini": 0.9543035417712626
+        }
+      },
+      "category_totals": {
+        "fees": {
+          "L1/L2": 179666257.0,
+          "Stablecoin/RWA": 1979040063.0,
+          "Other": 86498824.0,
+          "Infra": 1093780.0,
+          "DEX": 174087144.0,
+          "Lending": 185151212.0,
+          "Staking/LST": 254918817.0
+        },
+        "revenue": {
+          "Stablecoin/RWA": 1867607873.0,
+          "L1/L2": 100834699.0,
+          "Other": 84648595.0,
+          "DEX": 26602773.0,
+          "Lending": 64837026.0,
+          "Staking/LST": 23972563.0
+        }
+      },
+      "top_fees": [
+        [
+          "tether",
+          1862228814.0
+        ],
+        [
+          "lido",
+          190102126.0
+        ],
+        [
+          "uniswap-v3",
+          120740929.0
+        ],
+        [
+          "sky-lending",
+          104923000.0
+        ],
+        [
+          "tron",
+          87394444.0
+        ],
+        [
+          "pump.fun",
+          77840565.0
+        ],
+        [
+          "ethena-usde",
+          76460055.0
+        ],
+        [
+          "solana",
+          66413938.0
+        ],
+        [
+          "morpho-v1",
+          49446683.0
+        ],
+        [
+          "maple",
+          28229216.0
+        ],
+        [
+          "doublezero-staked-sol",
+          25700306.0
+        ],
+        [
+          "curve-dex",
+          23283790.0
+        ],
+        [
+          "aerodrome-slipstream",
+          20080970.0
+        ],
+        [
+          "binance-staked-sol",
+          19751199.0
+        ],
+        [
+          "bitcoin",
+          18843346.0
+        ],
+        [
+          "blackrock-buidl",
+          16728626.0
+        ],
+        [
+          "ondo-yield-assets",
+          13387859.0
+        ],
+        [
+          "jupiter-staked-sol",
+          9876857.0
+        ],
+        [
+          "coinbase-wrapped-staked-eth",
+          9488329.0
+        ],
+        [
+          "pancakeswap-amm",
+          7425501.0
+        ],
+        [
+          "usd-ai",
+          5953125.0
+        ],
+        [
+          "virtuals-protocol",
+          4411266.0
+        ],
+        [
+          "arbitrum",
+          3414458.0
+        ],
+        [
+          "jupiter-aggregator",
+          2529451.0
+        ],
+        [
+          "justlend",
+          2407794.0
+        ]
+      ],
+      "top_revenue": [
+        [
+          "tether",
+          1862228814.0
+        ],
+        [
+          "tron",
+          87394444.0
+        ],
+        [
+          "pump.fun",
+          77840565.0
+        ],
+        [
+          "sky-lending",
+          61451494.0
+        ],
+        [
+          "aerodrome-slipstream",
+          20080970.0
+        ],
+        [
+          "lido",
+          19010213.0
+        ],
+        [
+          "solana",
+          7889234.0
+        ],
+        [
+          "virtuals-protocol",
+          4411266.0
+        ],
+        [
+          "arbitrum",
+          3366681.0
+        ],
+        [
+          "maple",
+          3115926.0
+        ],
+        [
+          "pancakeswap-amm",
+          2376156.0
+        ],
+        [
+          "tether-gold",
+          2335257.0
+        ],
+        [
+          "binance-staked-sol",
+          2049878.0
+        ],
+        [
+          "curve-dex",
+          1912463.0
+        ],
+        [
+          "doublezero-staked-sol",
+          1533579.0
+        ],
+        [
+          "uniswap-v3",
+          1523118.0
+        ],
+        [
+          "blackrock-buidl",
+          1317467.0
+        ],
+        [
+          "avalanche",
+          1186966.0
+        ],
+        [
+          "injective",
+          965935.0
+        ],
+        [
+          "coinbase-wrapped-staked-eth",
+          948835.0
+        ],
+        [
+          "jupiter-aggregator",
+          710066.0
+        ],
+        [
+          "usd-ai",
+          666462.0
+        ],
+        [
+          "crvusd",
+          578577.0
+        ],
+        [
+          "CosmosHub",
+          495520.0
+        ],
+        [
+          "ethena-usde",
+          481296.0
+        ]
+      ]
+    },
+    "180d": {
+      "days": 180,
+      "start": "2025-08-05",
+      "end": "2026-01-31",
+      "totals": {
+        "fees": 6275722613.0,
+        "revenue": 4634133662.0
+      },
+      "concentration": {
+        "fees": {
+          "top5_share": 0.8088409550615044,
+          "top10_share": 0.9286823114085906,
+          "hhi": 0.38963195944991147,
+          "gini": 0.9024766385509813
+        },
+        "revenue": {
+          "top5_share": 0.9622492781262381,
+          "top10_share": 0.9846946270493654,
+          "hhi": 0.6937666064994108,
+          "gini": 0.948200237475153
+        }
+      },
+      "category_totals": {
+        "fees": {
+          "L1/L2": 468516961.0,
+          "Stablecoin/RWA": 4143113145.0,
+          "Other": 217601466.0,
+          "Infra": 2313219.0,
+          "DEX": 457688335.0,
+          "Lending": 383556351.0,
+          "Staking/LST": 602933136.0
+        },
+        "revenue": {
+          "Stablecoin/RWA": 3875799817.0,
+          "L1/L2": 257444713.0,
+          "Other": 213253371.0,
+          "DEX": 79807472.0,
+          "Lending": 147976535.0,
+          "Staking/LST": 59851754.0
+        }
+      },
+      "top_fees": [
+        [
+          "tether",
+          3845387360.0
+        ],
+        [
+          "lido",
+          457812637.0
+        ],
+        [
+          "uniswap-v3",
+          321881205.0
+        ],
+        [
+          "ethena-usde",
+          232369875.0
+        ],
+        [
+          "tron",
+          218610395.0
+        ],
+        [
+          "sky-lending",
+          211970420.0
+        ],
+        [
+          "pump.fun",
+          191622610.0
+        ],
+        [
+          "solana",
+          172023275.0
+        ],
+        [
+          "morpho-v1",
+          114564035.0
+        ],
+        [
+          "aerodrome-slipstream",
+          61910770.0
+        ],
+        [
+          "bitcoin",
+          55814165.0
+        ],
+        [
+          "binance-staked-sol",
+          54345803.0
+        ],
+        [
+          "maple",
+          52430268.0
+        ],
+        [
+          "doublezero-staked-sol",
+          40068846.0
+        ],
+        [
+          "curve-dex",
+          33788091.0
+        ],
+        [
+          "jupiter-staked-sol",
+          27424509.0
+        ],
+        [
+          "ondo-yield-assets",
+          26910546.0
+        ],
+        [
+          "coinbase-wrapped-staked-eth",
+          23281341.0
+        ],
+        [
+          "pancakeswap-amm",
+          22129927.0
+        ],
+        [
+          "blackrock-buidl",
+          20254642.0
+        ],
+        [
+          "jupiter-aggregator",
+          17864182.0
+        ],
+        [
+          "virtuals-protocol",
+          15415032.0
+        ],
+        [
+          "arbitrum",
+          9818417.0
+        ],
+        [
+          "usd-ai",
+          8723292.0
+        ],
+        [
+          "CosmosHub",
+          5612287.0
+        ]
+      ],
+      "top_revenue": [
+        [
+          "tether",
+          3845387360.0
+        ],
+        [
+          "tron",
+          218610395.0
+        ],
+        [
+          "pump.fun",
+          191622610.0
+        ],
+        [
+          "sky-lending",
+          141660636.0
+        ],
+        [
+          "aerodrome-slipstream",
+          61910770.0
+        ],
+        [
+          "lido",
+          45781262.0
+        ],
+        [
+          "solana",
+          21367767.0
+        ],
+        [
+          "virtuals-protocol",
+          15415032.0
+        ],
+        [
+          "ondo-yield-assets",
+          11787308.0
+        ],
+        [
+          "arbitrum",
+          9663378.0
+        ],
+        [
+          "binance-staked-sol",
+          7817402.0
+        ],
+        [
+          "pancakeswap-amm",
+          7081553.0
+        ],
+        [
+          "ethena-usde",
+          6823258.0
+        ],
+        [
+          "maple",
+          5728881.0
+        ],
+        [
+          "tether-gold",
+          4982590.0
+        ],
+        [
+          "avalanche",
+          4951940.0
+        ],
+        [
+          "jupiter-aggregator",
+          4929581.0
+        ],
+        [
+          "curve-dex",
+          4362450.0
+        ],
+        [
+          "blackrock-buidl",
+          4230903.0
+        ],
+        [
+          "injective",
+          3102228.0
+        ],
+        [
+          "doublezero-staked-sol",
+          2464723.0
+        ],
+        [
+          "coinbase-wrapped-staked-eth",
+          2328135.0
+        ],
+        [
+          "crvusd",
+          1643322.0
+        ],
+        [
+          "uniswap-v3",
+          1523118.0
+        ],
+        [
+          "CosmosHub",
+          1520084.0
+        ]
+      ]
+    },
+    "365d": {
+      "days": 365,
+      "start": "2025-02-01",
+      "end": "2026-01-31",
+      "totals": {
+        "fees": 12281770091.0,
+        "revenue": 9125159461.0
+      },
+      "concentration": {
+        "fees": {
+          "top5_share": 0.8039444401613982,
+          "top10_share": 0.9281056425533443,
+          "hhi": 0.37701019966241517,
+          "gini": 0.90122515821295
+        },
+        "revenue": {
+          "top5_share": 0.958910508073586,
+          "top10_share": 0.9841188217455963,
+          "hhi": 0.6633627522524697,
+          "gini": 0.9478198773244761
+        }
+      },
+      "category_totals": {
+        "fees": {
+          "L1/L2": 1183241006.0,
+          "Stablecoin/RWA": 7851558821.0,
+          "Other": 499305309.0,
+          "Infra": 3832376.0,
+          "DEX": 1041344006.0,
+          "Lending": 649822667.0,
+          "Staking/LST": 1052665906.0
+        },
+        "revenue": {
+          "Stablecoin/RWA": 7445300028.0,
+          "L1/L2": 642209889.0,
+          "Other": 489272457.0,
+          "Infra": 134647.0,
+          "DEX": 191404482.0,
+          "Lending": 250699374.0,
+          "Staking/LST": 106138584.0
+        }
+      },
+      "top_fees": [
+        [
+          "tether",
+          7392439025.0
+        ],
+        [
+          "lido",
+          821664066.0
+        ],
+        [
+          "uniswap-v3",
+          663824491.0
+        ],
+        [
+          "tron",
+          552088430.0
+        ],
+        [
+          "pump.fun",
+          443844768.0
+        ],
+        [
+          "solana",
+          433734406.0
+        ],
+        [
+          "sky-lending",
+          403094995.0
+        ],
+        [
+          "ethena-usde",
+          366242284.0
+        ],
+        [
+          "morpho-v1",
+          166231252.0
+        ],
+        [
+          "bitcoin",
+          155616405.0
+        ],
+        [
+          "jupiter-aggregator",
+          142110731.0
+        ],
+        [
+          "aerodrome-slipstream",
+          120634521.0
+        ],
+        [
+          "binance-staked-sol",
+          96732589.0
+        ],
+        [
+          "maple",
+          71484123.0
+        ],
+        [
+          "pancakeswap-amm",
+          68805181.0
+        ],
+        [
+          "jupiter-staked-sol",
+          53753147.0
+        ],
+        [
+          "curve-dex",
+          45783568.0
+        ],
+        [
+          "ondo-yield-assets",
+          43175988.0
+        ],
+        [
+          "doublezero-staked-sol",
+          40833620.0
+        ],
+        [
+          "coinbase-wrapped-staked-eth",
+          39682484.0
+        ],
+        [
+          "virtuals-protocol",
+          30672989.0
+        ],
+        [
+          "blackrock-buidl",
+          27726544.0
+        ],
+        [
+          "arbitrum",
+          16912560.0
+        ],
+        [
+          "CosmosHub",
+          12199440.0
+        ],
+        [
+          "usd-ai",
+          8906673.0
+        ]
+      ],
+      "top_revenue": [
+        [
+          "tether",
+          7392439025.0
+        ],
+        [
+          "tron",
+          552088430.0
+        ],
+        [
+          "pump.fun",
+          443844768.0
+        ],
+        [
+          "sky-lending",
+          241204551.0
+        ],
+        [
+          "aerodrome-slipstream",
+          120634521.0
+        ],
+        [
+          "lido",
+          82166401.0
+        ],
+        [
+          "solana",
+          58301175.0
+        ],
+        [
+          "jupiter-aggregator",
+          36871725.0
+        ],
+        [
+          "virtuals-protocol",
+          30672989.0
+        ],
+        [
+          "pancakeswap-amm",
+          22017592.0
+        ],
+        [
+          "ondo-yield-assets",
+          21115172.0
+        ],
+        [
+          "arbitrum",
+          16524999.0
+        ],
+        [
+          "binance-staked-sol",
+          15803662.0
+        ],
+        [
+          "ethena-usde",
+          12765091.0
+        ],
+        [
+          "curve-dex",
+          10357526.0
+        ],
+        [
+          "blackrock-buidl",
+          9695147.0
+        ],
+        [
+          "avalanche",
+          8229773.0
+        ],
+        [
+          "maple",
+          7835577.0
+        ],
+        [
+          "injective",
+          7575370.0
+        ],
+        [
+          "tether-gold",
+          4982590.0
+        ],
+        [
+          "coinbase-wrapped-staked-eth",
+          3968253.0
+        ],
+        [
+          "CosmosHub",
+          3883319.0
+        ],
+        [
+          "crvusd",
+          3339591.0
+        ],
+        [
+          "near",
+          3101669.0
+        ],
+        [
+          "ton",
+          2889198.0
+        ]
+      ]
+    }
+  },
+  "multiples": {
+    "30d": {
+      "by_protocol": [
+        {
+          "entity_id": "tether",
+          "name": "Tether",
+          "category": "Stablecoin/RWA",
+          "market_cap": 185186591580.0,
+          "annual_fees": 5993506006.0,
+          "annual_revenue": 5993506006.0,
+          "pf": 30.89787369773431,
+          "pr": 30.89787369773431
+        },
+        {
+          "entity_id": "lido",
+          "name": "Lido DAO",
+          "category": "Staking/LST",
+          "market_cap": 353216341.0,
+          "annual_fees": 759517379.6666666,
+          "annual_revenue": 75951730.66666666,
+          "pf": 0.46505366494051514,
+          "pr": 4.650537096385323
+        },
+        {
+          "entity_id": "sky-lending",
+          "name": "Sky",
+          "category": "Lending",
+          "market_cap": 1439243046.0,
+          "annual_fees": 411270952.6666666,
+          "annual_revenue": 232633127.16666666,
+          "pf": 3.499500844073713,
+          "pr": 6.186750199892533
+        },
+        {
+          "entity_id": "uniswap-v3",
+          "name": "Uniswap",
+          "category": "DEX",
+          "market_cap": 2476697962.0,
+          "annual_fees": 399323736.1666666,
+          "annual_revenue": 17055671.333333332,
+          "pf": 6.202230765882384,
+          "pr": 145.21257554720705
+        },
+        {
+          "entity_id": "pump.fun",
+          "name": "Pump.fun",
+          "category": "Other",
+          "market_cap": 1481592043.0,
+          "annual_fees": 377911558.6666666,
+          "annual_revenue": 377911558.6666666,
+          "pf": 3.920472949351688,
+          "pr": 3.920472949351688
+        },
+        {
+          "entity_id": "solana",
+          "name": "Solana",
+          "category": "L1/L2",
+          "market_cap": 59226186952.0,
+          "annual_fees": 358127524.5,
+          "annual_revenue": 32432281.833333332,
+          "pf": 165.3773667206638,
+          "pr": 1826.1492440266218
+        },
+        {
+          "entity_id": "tron",
+          "name": "TRON",
+          "category": "L1/L2",
+          "market_cap": 26846549825.0,
+          "annual_fees": 345606674.0,
+          "annual_revenue": 345606674.0,
+          "pf": 77.67948898174345,
+          "pr": 77.67948898174345
+        },
+        {
+          "entity_id": "ethena-usde",
+          "name": "Ethena",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1110076484.0,
+          "annual_fees": 282715872.1666666,
+          "annual_revenue": 4631691.833333333,
+          "pf": 3.9264738675357704,
+          "pr": 239.6697630034468
+        },
+        {
+          "entity_id": "morpho-v1",
+          "name": "Morpho",
+          "category": "Lending",
+          "market_cap": 703816913.0,
+          "annual_fees": 185434454.0,
+          "annual_revenue": 0.0,
+          "pf": 3.7955023881376433,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "maple",
+          "name": "Maple Finance",
+          "category": "Lending",
+          "market_cap": 358636638.0,
+          "annual_fees": 106121608.66666666,
+          "annual_revenue": 12006261.333333332,
+          "pf": 3.3794873872153204,
+          "pr": 29.8708005800529
+        },
+        {
+          "entity_id": "doublezero-staked-sol",
+          "name": "DoubleZero",
+          "category": "Staking/LST",
+          "market_cap": 388516692.0,
+          "annual_fees": 99747285.16666666,
+          "annual_revenue": 5503080.666666666,
+          "pf": 3.8950101885062,
+          "pr": 70.59985406961749
+        },
+        {
+          "entity_id": "binance-staked-sol",
+          "name": "Binance Staked SOL",
+          "category": "Staking/LST",
+          "market_cap": 1066651136.0,
+          "annual_fees": 85163247.83333333,
+          "annual_revenue": 7995471.0,
+          "pf": 12.524782263911115,
+          "pr": 133.40691699088146
+        },
+        {
+          "entity_id": "bitcoin",
+          "name": "Bitcoin",
+          "category": "L1/L2",
+          "market_cap": 1572632408872.0,
+          "annual_fees": 82190018.66666666,
+          "annual_revenue": 0.0,
+          "pf": 19134.104534639846,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "aerodrome-slipstream",
+          "name": "Aerodrome Finance",
+          "category": "DEX",
+          "market_cap": 364927468.0,
+          "annual_fees": 73119221.16666666,
+          "annual_revenue": 73119221.16666666,
+          "pf": 4.990855512098396,
+          "pr": 4.990855512098396
+        },
+        {
+          "entity_id": "curve-dex",
+          "name": "Curve DAO",
+          "category": "DEX",
+          "market_cap": 423737498.0,
+          "annual_fees": 73043666.16666666,
+          "annual_revenue": 9345557.333333332,
+          "pf": 5.801153203799234,
+          "pr": 45.34106237716089
+        },
+        {
+          "entity_id": "ondo-yield-assets",
+          "name": "Ondo",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1379133142.0,
+          "annual_fees": 60608225.666666664,
+          "annual_revenue": 0.0,
+          "pf": 22.754883958902894,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "blackrock-buidl",
+          "name": "BlackRock USD Institutional Digital Liquidity Fund",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1706819617.0,
+          "annual_fees": 59728636.5,
+          "annual_revenue": 4983929.0,
+          "pf": 28.576236073964285,
+          "pr": 342.4646733530915
+        },
+        {
+          "entity_id": "coinbase-wrapped-staked-eth",
+          "name": "Coinbase Wrapped Staked ETH",
+          "category": "Staking/LST",
+          "market_cap": 330627699.0,
+          "annual_fees": 38569744.666666664,
+          "annual_revenue": 3856967.1666666665,
+          "pf": 8.572203468221042,
+          "pr": 85.72219692648841
+        },
+        {
+          "entity_id": "jupiter-staked-sol",
+          "name": "Jupiter Staked SOL",
+          "category": "Staking/LST",
+          "market_cap": 510386221.0,
+          "annual_fees": 38258071.166666664,
+          "annual_revenue": 1380734.1666666665,
+          "pf": 13.340615599165051,
+          "pr": 369.64843292909995
+        },
+        {
+          "entity_id": "tether-gold",
+          "name": "Tether Gold",
+          "category": "Stablecoin/RWA",
+          "market_cap": 3500449440.0,
+          "annual_fees": 28149882.833333332,
+          "annual_revenue": 28149882.833333332,
+          "pf": 124.3504088711512,
+          "pr": 124.3504088711512
+        },
+        {
+          "entity_id": "pancakeswap-amm",
+          "name": "PancakeSwap",
+          "category": "DEX",
+          "market_cap": 528282034.0,
+          "annual_fees": 27322975.333333332,
+          "annual_revenue": 8743331.666666666,
+          "pf": 19.33471840292259,
+          "pr": 60.42113626022422
+        },
+        {
+          "entity_id": "usd-ai",
+          "name": "USDai",
+          "category": "Stablecoin/RWA",
+          "market_cap": 619437717.0,
+          "annual_fees": 23533873.833333332,
+          "annual_revenue": 3059563.833333333,
+          "pf": 26.321111491752355,
+          "pr": 202.45948466619672
+        },
+        {
+          "entity_id": "virtuals-protocol",
+          "name": "Virtuals Protocol",
+          "category": "Other",
+          "market_cap": 422848089.0,
+          "annual_fees": 13021800.833333332,
+          "annual_revenue": 13021800.833333332,
+          "pf": 32.472320411904114,
+          "pr": 32.472320411904114
+        },
+        {
+          "entity_id": "justlend",
+          "name": "JUST",
+          "category": "Lending",
+          "market_cap": 374231084.0,
+          "annual_fees": 8789090.5,
+          "annual_revenue": 559751.8333333333,
+          "pf": 42.579045465512046,
+          "pr": 668.5660710951968
+        },
+        {
+          "entity_id": "arbitrum",
+          "name": "Arbitrum",
+          "category": "L1/L2",
+          "market_cap": 794496345.0,
+          "annual_fees": 8763820.333333332,
+          "annual_revenue": 8614413.666666666,
+          "pf": 90.65639353400712,
+          "pr": 92.22871988076109
+        },
+        {
+          "entity_id": "jupiter-aggregator",
+          "name": "Jupiter",
+          "category": "DEX",
+          "market_cap": 632052760.0,
+          "annual_fees": 7321644.5,
+          "annual_revenue": 2061678.1666666665,
+          "pf": 86.3266114600347,
+          "pr": 306.57198112637855
+        },
+        {
+          "entity_id": "chainlink-requests",
+          "name": "Chainlink",
+          "category": "Infra",
+          "market_cap": 6887755099.0,
+          "annual_fees": 5552781.5,
+          "annual_revenue": 0.0,
+          "pf": 1240.4152943889471,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "circle-usyc",
+          "name": "Circle USYC",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1668490296.0,
+          "annual_fees": 5049616.833333333,
+          "annual_revenue": 0.0,
+          "pf": 330.4191884394133,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "injective",
+          "name": "Injective",
+          "category": "Other",
+          "market_cap": 368140921.0,
+          "annual_fees": 5003322.666666666,
+          "annual_revenue": 5003322.666666666,
+          "pf": 73.57928831027489,
+          "pr": 73.57928831027489
+        },
+        {
+          "entity_id": "CosmosHub",
+          "name": "Cosmos Hub",
+          "category": "L1/L2",
+          "market_cap": 981855750.0,
+          "annual_fees": 4095932.6666666665,
+          "annual_revenue": 1068841.6666666665,
+          "pf": 239.71481708927834,
+          "pr": 918.616648864425
+        },
+        {
+          "entity_id": "avalanche",
+          "name": "Avalanche",
+          "category": "L1/L2",
+          "market_cap": 4375762773.0,
+          "annual_fees": 3547447.1666666665,
+          "annual_revenue": 3547447.1666666665,
+          "pf": 1233.4962488283243,
+          "pr": 1233.4962488283243
+        },
+        {
+          "entity_id": "ton",
+          "name": "Toncoin",
+          "category": "Other",
+          "market_cap": 3348925535.0,
+          "annual_fees": 2753876.333333333,
+          "annual_revenue": 1376950.3333333333,
+          "pf": 1216.0769510468215,
+          "pr": 2432.1324116991877
+        },
+        {
+          "entity_id": "crvusd",
+          "name": "crvUSD",
+          "category": "Stablecoin/RWA",
+          "market_cap": 303671658.0,
+          "annual_fees": 2491976.6666666665,
+          "annual_revenue": 2106488.0,
+          "pf": 121.85975176332578,
+          "pr": 144.16016516590648
+        },
+        {
+          "entity_id": "near",
+          "name": "NEAR Protocol",
+          "category": "L1/L2",
+          "market_cap": 1541925967.0,
+          "annual_fees": 1526174.5,
+          "annual_revenue": 1526174.5,
+          "pf": 1010.3208820485469,
+          "pr": 1010.3208820485469
+        },
+        {
+          "entity_id": "cardano",
+          "name": "Cardano",
+          "category": "Other",
+          "market_cap": 10997155249.0,
+          "annual_fees": 1188878.0,
+          "annual_revenue": 237785.3333333333,
+          "pf": 9250.028387269342,
+          "pr": 46248.24876639434
+        }
+      ],
+      "overall": {
+        "pf": {
+          "count": 35,
+          "p10": 3.8353055082850656,
+          "p25": 6.001691984840809,
+          "median": 30.89787369773431,
+          "p75": 144.8638877959075,
+          "p90": 1226.5285297157232
+        },
+        "pr": {
+          "count": 30,
+          "p10": 6.06716073111312,
+          "p25": 49.11108084792672,
+          "median": 128.87866293101632,
+          "p75": 362.85249303509784,
+          "p90": 1292.761548348155
+        }
+      },
+      "by_category": {
+        "L1/L2": {
+          "pf": {
+            "count": 7,
+            "p10": 85.46563171310166,
+            "p25": 128.01688012733547,
+            "median": 239.71481708927834,
+            "p75": 1121.9085654384355,
+            "p90": 8393.73956315294
+          },
+          "pr": {
+            "count": 6,
+            "p10": 84.95410443125226,
+            "p25": 298.8257021266771,
+            "median": 964.4687654564859,
+            "p75": 1177.70240713338,
+            "p90": 1529.822746427473
+          }
+        },
+        "Stablecoin/RWA": {
+          "pf": {
+            "count": 8,
+            "p10": 17.10636093149276,
+            "p25": 25.429554608539988,
+            "median": 29.737054885849297,
+            "p75": 122.48241604028213,
+            "p90": 186.17104274162978
+          },
+          "pr": {
+            "count": 6,
+            "p10": 77.62414128444276,
+            "p25": 129.30284794484,
+            "median": 173.30982491605158,
+            "p75": 230.36719341913425,
+            "p90": 291.0672181782692
+          }
+        },
+        "Other": {
+          "pf": {
+            "count": 5,
+            "p10": 15.341211934372659,
+            "p25": 32.472320411904114,
+            "median": 73.57928831027489,
+            "p75": 1216.0769510468215,
+            "p90": 6036.447812780334
+          },
+          "pr": {
+            "count": 5,
+            "p10": 15.341211934372659,
+            "p25": 32.472320411904114,
+            "median": 73.57928831027489,
+            "p75": 2432.1324116991877,
+            "p90": 28721.802224516283
+          }
+        },
+        "Infra": {
+          "pf": {
+            "count": 1,
+            "p10": 1240.4152943889471,
+            "p25": 1240.4152943889471,
+            "median": 1240.4152943889471,
+            "p75": 1240.4152943889471,
+            "p90": 1240.4152943889471
+          },
+          "pr": {
+            "count": 0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0
+          }
+        },
+        "DEX": {
+          "pf": {
+            "count": 5,
+            "p10": 5.314974588778732,
+            "p25": 5.801153203799234,
+            "median": 6.202230765882384,
+            "p75": 19.33471840292259,
+            "p90": 59.52985423718986
+          },
+          "pr": {
+            "count": 5,
+            "p10": 21.130938258123393,
+            "p25": 45.34106237716089,
+            "median": 60.42113626022422,
+            "p75": 145.21257554720705,
+            "p90": 242.02821889470994
+          }
+        },
+        "Lending": {
+          "pf": {
+            "count": 4,
+            "p10": 3.415491424272838,
+            "p25": 3.4694974798591147,
+            "median": 3.647501616105678,
+            "p75": 13.491388157481243,
+            "p90": 30.94398254229973
+          },
+          "pr": {
+            "count": 3,
+            "p10": 10.923560275924608,
+            "p25": 18.028775389972715,
+            "median": 29.8708005800529,
+            "p75": 349.21843583762484,
+            "p90": 540.8270169921681
+          }
+        },
+        "Staking/LST": {
+          "pf": {
+            "count": 5,
+            "p10": 1.8370362743667892,
+            "p25": 3.8950101885062,
+            "median": 8.572203468221042,
+            "p75": 12.524782263911115,
+            "p90": 13.014282265063477
+          },
+          "pr": {
+            "count": 5,
+            "p10": 31.030263885678192,
+            "p25": 70.59985406961749,
+            "median": 85.72219692648841,
+            "p75": 133.40691699088146,
+            "p90": 275.15182655381255
+          }
+        }
+      }
+    },
+    "90d": {
+      "by_protocol": [
+        {
+          "entity_id": "tether",
+          "name": "Tether",
+          "category": "Stablecoin/RWA",
+          "market_cap": 185186591580.0,
+          "annual_fees": 7552372412.333333,
+          "annual_revenue": 7552372412.333333,
+          "pf": 24.520320433031443,
+          "pr": 24.520320433031443
+        },
+        {
+          "entity_id": "lido",
+          "name": "Lido DAO",
+          "category": "Staking/LST",
+          "market_cap": 353216341.0,
+          "annual_fees": 770969733.2222222,
+          "annual_revenue": 77096974.94444445,
+          "pf": 0.4581455351350218,
+          "pr": 4.581455254950344
+        },
+        {
+          "entity_id": "uniswap-v3",
+          "name": "Uniswap",
+          "category": "DEX",
+          "market_cap": 2476697962.0,
+          "annual_fees": 489671545.38888884,
+          "annual_revenue": 6177089.666666666,
+          "pf": 5.057876009587301,
+          "pr": 400.9490060286751
+        },
+        {
+          "entity_id": "sky-lending",
+          "name": "Sky",
+          "category": "Lending",
+          "market_cap": 1439243046.0,
+          "annual_fees": 425521055.5555555,
+          "annual_revenue": 249219947.88888887,
+          "pf": 3.382307472707644,
+          "pr": 5.774991360810596
+        },
+        {
+          "entity_id": "tron",
+          "name": "TRON",
+          "category": "L1/L2",
+          "market_cap": 26846549825.0,
+          "annual_fees": 354433022.8888889,
+          "annual_revenue": 354433022.8888889,
+          "pf": 75.74505785657595,
+          "pr": 75.74505785657595
+        },
+        {
+          "entity_id": "pump.fun",
+          "name": "Pump.fun",
+          "category": "Other",
+          "market_cap": 1481592043.0,
+          "annual_fees": 315686735.8333333,
+          "annual_revenue": 315686735.8333333,
+          "pf": 4.693235016951127,
+          "pr": 4.693235016951127
+        },
+        {
+          "entity_id": "ethena-usde",
+          "name": "Ethena",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1110076484.0,
+          "annual_fees": 310088000.8333333,
+          "annual_revenue": 1951922.6666666665,
+          "pf": 3.579875651482064,
+          "pr": 568.7092541917644
+        },
+        {
+          "entity_id": "solana",
+          "name": "Solana",
+          "category": "L1/L2",
+          "market_cap": 59226186952.0,
+          "annual_fees": 269345415.2222222,
+          "annual_revenue": 31995226.777777776,
+          "pf": 219.88934507437486,
+          "pr": 1851.0944574124862
+        },
+        {
+          "entity_id": "morpho-v1",
+          "name": "Morpho",
+          "category": "Lending",
+          "market_cap": 703816913.0,
+          "annual_fees": 200533769.94444445,
+          "annual_revenue": 0.0,
+          "pf": 3.5097176560086827,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "maple",
+          "name": "Maple Finance",
+          "category": "Lending",
+          "market_cap": 358636638.0,
+          "annual_fees": 114485153.77777778,
+          "annual_revenue": 12636811.0,
+          "pf": 3.132603889375335,
+          "pr": 28.380311931546654
+        },
+        {
+          "entity_id": "doublezero-staked-sol",
+          "name": "DoubleZero",
+          "category": "Staking/LST",
+          "market_cap": 388516692.0,
+          "annual_fees": 104229018.77777778,
+          "annual_revenue": 6219514.833333333,
+          "pf": 3.7275290178864657,
+          "pr": 62.46736319652372
+        },
+        {
+          "entity_id": "curve-dex",
+          "name": "Curve DAO",
+          "category": "DEX",
+          "market_cap": 423737498.0,
+          "annual_fees": 94428703.88888888,
+          "annual_revenue": 7756099.944444444,
+          "pf": 4.4873802196692,
+          "pr": 54.63280528038007
+        },
+        {
+          "entity_id": "aerodrome-slipstream",
+          "name": "Aerodrome Finance",
+          "category": "DEX",
+          "market_cap": 364927468.0,
+          "annual_fees": 81439489.44444445,
+          "annual_revenue": 81439489.44444445,
+          "pf": 4.480964584741687,
+          "pr": 4.480964584741687
+        },
+        {
+          "entity_id": "binance-staked-sol",
+          "name": "Binance Staked SOL",
+          "category": "Staking/LST",
+          "market_cap": 1066651136.0,
+          "annual_fees": 80102084.83333333,
+          "annual_revenue": 8313394.111111111,
+          "pf": 13.316146991921096,
+          "pr": 128.30513286677788
+        },
+        {
+          "entity_id": "bitcoin",
+          "name": "Bitcoin",
+          "category": "L1/L2",
+          "market_cap": 1572632408872.0,
+          "annual_fees": 76420236.55555555,
+          "annual_revenue": 0.0,
+          "pf": 20578.743010416314,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "blackrock-buidl",
+          "name": "BlackRock USD Institutional Digital Liquidity Fund",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1706819617.0,
+          "annual_fees": 67843872.1111111,
+          "annual_revenue": 5343060.611111111,
+          "pf": 25.158051330039964,
+          "pr": 319.44605184725015
+        },
+        {
+          "entity_id": "ondo-yield-assets",
+          "name": "Ondo",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1379133142.0,
+          "annual_fees": 54295205.94444444,
+          "annual_revenue": 0.0,
+          "pf": 25.4006429851495,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "jupiter-staked-sol",
+          "name": "Jupiter Staked SOL",
+          "category": "Staking/LST",
+          "market_cap": 510386221.0,
+          "annual_fees": 40056142.277777776,
+          "annual_revenue": 1744124.111111111,
+          "pf": 12.741771722813919,
+          "pr": 292.6318246210435
+        },
+        {
+          "entity_id": "coinbase-wrapped-staked-eth",
+          "name": "Coinbase Wrapped Staked ETH",
+          "category": "Staking/LST",
+          "market_cap": 330627699.0,
+          "annual_fees": 38480445.38888889,
+          "annual_revenue": 3848053.0555555555,
+          "pf": 8.59209647026247,
+          "pr": 85.92077453887035
+        },
+        {
+          "entity_id": "pancakeswap-amm",
+          "name": "PancakeSwap",
+          "category": "DEX",
+          "market_cap": 528282034.0,
+          "annual_fees": 30114531.833333332,
+          "annual_revenue": 9636632.666666666,
+          "pf": 17.54242891517418,
+          "pr": 54.820190026267134
+        },
+        {
+          "entity_id": "usd-ai",
+          "name": "USDai",
+          "category": "Stablecoin/RWA",
+          "market_cap": 619437717.0,
+          "annual_fees": 24143229.166666664,
+          "annual_revenue": 2702873.6666666665,
+          "pf": 25.65678819199655,
+          "pr": 229.1774582879136
+        },
+        {
+          "entity_id": "virtuals-protocol",
+          "name": "Virtuals Protocol",
+          "category": "Other",
+          "market_cap": 422848089.0,
+          "annual_fees": 17890134.333333332,
+          "annual_revenue": 17890134.333333332,
+          "pf": 23.635825261084776,
+          "pr": 23.635825261084776
+        },
+        {
+          "entity_id": "arbitrum",
+          "name": "Arbitrum",
+          "category": "L1/L2",
+          "market_cap": 794496345.0,
+          "annual_fees": 13847524.11111111,
+          "annual_revenue": 13653761.833333332,
+          "pf": 57.374613586157565,
+          "pr": 58.188824054362264
+        },
+        {
+          "entity_id": "jupiter-aggregator",
+          "name": "Jupiter",
+          "category": "DEX",
+          "market_cap": 632052760.0,
+          "annual_fees": 10258329.055555556,
+          "annual_revenue": 2879712.111111111,
+          "pf": 61.61361724477946,
+          "pr": 219.48470389150398
+        },
+        {
+          "entity_id": "justlend",
+          "name": "JUST",
+          "category": "Lending",
+          "market_cap": 374231084.0,
+          "annual_fees": 9764942.333333332,
+          "annual_revenue": 590784.9444444444,
+          "pf": 38.32394203932319,
+          "pr": 633.447225626095
+        },
+        {
+          "entity_id": "tether-gold",
+          "name": "Tether Gold",
+          "category": "Stablecoin/RWA",
+          "market_cap": 3500449440.0,
+          "annual_fees": 9470764.5,
+          "annual_revenue": 9470764.5,
+          "pf": 369.60579475922987,
+          "pr": 369.60579475922987
+        },
+        {
+          "entity_id": "CosmosHub",
+          "name": "Cosmos Hub",
+          "category": "L1/L2",
+          "market_cap": 981855750.0,
+          "annual_fees": 7248624.222222222,
+          "annual_revenue": 2009608.8888888888,
+          "pf": 135.45408340936055,
+          "pr": 488.5805170491992
+        },
+        {
+          "entity_id": "avalanche",
+          "name": "Avalanche",
+          "category": "L1/L2",
+          "market_cap": 4375762773.0,
+          "annual_fees": 4813806.555555555,
+          "annual_revenue": 4813806.555555555,
+          "pf": 909.002620379497,
+          "pr": 909.002620379497
+        },
+        {
+          "entity_id": "circle-usyc",
+          "name": "Circle USYC",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1668490296.0,
+          "annual_fees": 4507863.555555555,
+          "annual_revenue": 0.0,
+          "pf": 370.1288371835764,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "chainlink-requests",
+          "name": "Chainlink",
+          "category": "Infra",
+          "market_cap": 6887755099.0,
+          "annual_fees": 4435885.555555555,
+          "annual_revenue": 0.0,
+          "pf": 1552.7350768492427,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "injective",
+          "name": "Injective",
+          "category": "Other",
+          "market_cap": 368140921.0,
+          "annual_fees": 3917403.0555555555,
+          "annual_revenue": 3917403.0555555555,
+          "pf": 93.97575786283019,
+          "pr": 93.97575786283019
+        },
+        {
+          "entity_id": "crvusd",
+          "name": "crvUSD",
+          "category": "Stablecoin/RWA",
+          "market_cap": 303671658.0,
+          "annual_fees": 3385573.722222222,
+          "annual_revenue": 2346451.1666666665,
+          "pf": 89.69577475355523,
+          "pr": 129.41742079013366
+        },
+        {
+          "entity_id": "ton",
+          "name": "Toncoin",
+          "category": "Other",
+          "market_cap": 3348925535.0,
+          "annual_fees": 3031690.0,
+          "annual_revenue": 1515840.9444444443,
+          "pf": 1104.6398328984824,
+          "pr": 2209.285576612645
+        },
+        {
+          "entity_id": "near",
+          "name": "NEAR Protocol",
+          "category": "L1/L2",
+          "market_cap": 1541925967.0,
+          "annual_fees": 1904205.0,
+          "annual_revenue": 1904205.0,
+          "pf": 809.747882712208,
+          "pr": 809.747882712208
+        },
+        {
+          "entity_id": "cardano",
+          "name": "Cardano",
+          "category": "Other",
+          "market_cap": 10997155249.0,
+          "annual_fees": 1626468.3888888888,
+          "annual_revenue": 128930.16666666666,
+          "pf": 6761.370417111294,
+          "pr": 85295.4396423904
+        },
+        {
+          "entity_id": "rain",
+          "name": "Rain",
+          "category": "Other",
+          "market_cap": 3117803660.0,
+          "annual_fees": 1208551.5,
+          "annual_revenue": 688799.6111111111,
+          "pf": 2579.785520104025,
+          "pr": 4526.430633389343
+        },
+        {
+          "entity_id": "tbtc",
+          "name": "tBTC",
+          "category": "Other",
+          "market_cap": 478584212.0,
+          "annual_fees": 1168016.2222222222,
+          "annual_revenue": 1168016.2222222222,
+          "pf": 409.74106600117614,
+          "pr": 409.74106600117614
+        },
+        {
+          "entity_id": "Bitcoincash",
+          "name": "Bitcoin Cash",
+          "category": "Other",
+          "market_cap": 10597607201.0,
+          "annual_fees": 1128421.8333333333,
+          "annual_revenue": 540054.0,
+          "pf": 9391.52973466926,
+          "pr": 19623.236196750695
+        }
+      ],
+      "overall": {
+        "pf": {
+          "count": 38,
+          "p10": 3.5588282528400494,
+          "p25": 5.941431124756093,
+          "median": 31.99036511565987,
+          "p75": 369.99807657748977,
+          "p90": 1860.8502098256818
+        },
+        "pr": {
+          "count": 33,
+          "p10": 9.347158140865435,
+          "p25": 54.820190026267134,
+          "median": 219.48470389150398,
+          "p75": 568.7092541917644,
+          "p90": 2137.6473527726134
+        }
+      },
+      "by_category": {
+        "L1/L2": {
+          "pf": {
+            "count": 7,
+            "p10": 68.3968801484086,
+            "p25": 105.59957063296825,
+            "median": 219.88934507437486,
+            "p75": 859.3752515458525,
+            "p90": 8776.898776394231
+          },
+          "pr": {
+            "count": 6,
+            "p10": 66.96694095546911,
+            "p25": 178.95392265473177,
+            "median": 649.1641998807036,
+            "p75": 884.1889359626748,
+            "p90": 1380.0485388959917
+          }
+        },
+        "Stablecoin/RWA": {
+          "pf": {
+            "count": 8,
+            "p10": 18.238186998566633,
+            "p25": 24.998618605787833,
+            "median": 25.528715588573025,
+            "p75": 159.6732797549739,
+            "p90": 369.7627074865338
+          },
+          "pr": {
+            "count": 6,
+            "p10": 76.96887061158256,
+            "p25": 154.35743016457866,
+            "median": 274.3117550675819,
+            "p75": 357.06585903123494,
+            "p90": 469.15752447549715
+          }
+        },
+        "Other": {
+          "pf": {
+            "count": 8,
+            "p10": 17.953048187844683,
+            "p25": 76.39077471239385,
+            "median": 757.1904494498292,
+            "p75": 3625.181744355842,
+            "p90": 7550.418212378683
+          },
+          "pr": {
+            "count": 8,
+            "p10": 17.953048187844683,
+            "p25": 76.39077471239385,
+            "median": 1309.5133213069105,
+            "p75": 8300.63202422968,
+            "p90": 39324.8972304426
+          }
+        },
+        "Infra": {
+          "pf": {
+            "count": 1,
+            "p10": 1552.7350768492427,
+            "p25": 1552.7350768492427,
+            "median": 1552.7350768492427,
+            "p75": 1552.7350768492427,
+            "p90": 1552.7350768492427
+          },
+          "pr": {
+            "count": 0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0
+          }
+        },
+        "DEX": {
+          "pf": {
+            "count": 5,
+            "p10": 4.483530838712692,
+            "p25": 4.4873802196692,
+            "median": 5.057876009587301,
+            "p75": 17.54242891517418,
+            "p90": 43.98514191293735
+          },
+          "pr": {
+            "count": 5,
+            "p10": 24.54170086299704,
+            "p25": 54.63280528038007,
+            "median": 54.820190026267134,
+            "p75": 219.48470389150398,
+            "p90": 328.3632851738067
+          }
+        },
+        "Lending": {
+          "pf": {
+            "count": 4,
+            "p10": 3.207514964375028,
+            "p25": 3.319881576874567,
+            "median": 3.4460125643581634,
+            "p75": 12.21327375183731,
+            "p90": 27.879674724328844
+          },
+          "pr": {
+            "count": 3,
+            "p10": 10.296055474957807,
+            "p25": 17.077651646178623,
+            "median": 28.380311931546654,
+            "p75": 330.91376877882084,
+            "p90": 512.4338428871854
+          }
+        },
+        "Staking/LST": {
+          "pf": {
+            "count": 5,
+            "p10": 1.7658989282355995,
+            "p25": 3.7275290178864657,
+            "median": 8.59209647026247,
+            "p75": 12.741771722813919,
+            "p90": 13.086396884278226
+          },
+          "pr": {
+            "count": 5,
+            "p10": 27.735818431579695,
+            "p25": 62.46736319652372,
+            "median": 85.92077453887035,
+            "p75": 128.30513286677788,
+            "p90": 226.90114791933726
+          }
+        }
+      }
+    },
+    "180d": {
+      "by_protocol": [
+        {
+          "entity_id": "tether",
+          "name": "Tether",
+          "category": "Stablecoin/RWA",
+          "market_cap": 185186591580.0,
+          "annual_fees": 7797591035.555555,
+          "annual_revenue": 7797591035.555555,
+          "pf": 23.7492054578887,
+          "pr": 23.7492054578887
+        },
+        {
+          "entity_id": "lido",
+          "name": "Lido DAO",
+          "category": "Staking/LST",
+          "market_cap": 353216341.0,
+          "annual_fees": 928342291.6944444,
+          "annual_revenue": 92834225.72222222,
+          "pf": 0.3804807172527889,
+          "pr": 3.804807313812159
+        },
+        {
+          "entity_id": "uniswap-v3",
+          "name": "Uniswap",
+          "category": "DEX",
+          "market_cap": 2476697962.0,
+          "annual_fees": 652703554.5833333,
+          "annual_revenue": 3088544.833333333,
+          "pf": 3.7945219458488335,
+          "pr": 801.8980120573502
+        },
+        {
+          "entity_id": "ethena-usde",
+          "name": "Ethena",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1110076484.0,
+          "annual_fees": 471194468.75,
+          "annual_revenue": 13836050.944444444,
+          "pf": 2.355877578412257,
+          "pr": 80.23073118603443
+        },
+        {
+          "entity_id": "tron",
+          "name": "TRON",
+          "category": "L1/L2",
+          "market_cap": 26846549825.0,
+          "annual_fees": 443293300.9722222,
+          "annual_revenue": 443293300.9722222,
+          "pf": 60.56159604965983,
+          "pr": 60.56159604965983
+        },
+        {
+          "entity_id": "sky-lending",
+          "name": "Sky",
+          "category": "Lending",
+          "market_cap": 1439243046.0,
+          "annual_fees": 429828907.2222222,
+          "annual_revenue": 287256289.6666666,
+          "pf": 3.3484091502852533,
+          "pr": 5.010309948896518
+        },
+        {
+          "entity_id": "pump.fun",
+          "name": "Pump.fun",
+          "category": "Other",
+          "market_cap": 1481592043.0,
+          "annual_fees": 388568070.27777773,
+          "annual_revenue": 388568070.27777773,
+          "pf": 3.8129536529876127,
+          "pr": 3.8129536529876127
+        },
+        {
+          "entity_id": "solana",
+          "name": "Solana",
+          "category": "L1/L2",
+          "market_cap": 59226186952.0,
+          "annual_fees": 348824974.3055555,
+          "annual_revenue": 43329083.08333333,
+          "pf": 169.78769100437296,
+          "pr": 1366.8922289006744
+        },
+        {
+          "entity_id": "morpho-v1",
+          "name": "Morpho",
+          "category": "Lending",
+          "market_cap": 703816913.0,
+          "annual_fees": 232310404.30555555,
+          "annual_revenue": 0.0,
+          "pf": 3.029640084799115,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "aerodrome-slipstream",
+          "name": "Aerodrome Finance",
+          "category": "DEX",
+          "market_cap": 364927468.0,
+          "annual_fees": 125541283.6111111,
+          "annual_revenue": 125541283.6111111,
+          "pf": 2.90683237818752,
+          "pr": 2.90683237818752
+        },
+        {
+          "entity_id": "bitcoin",
+          "name": "Bitcoin",
+          "category": "L1/L2",
+          "market_cap": 1572632408872.0,
+          "annual_fees": 113178723.47222222,
+          "annual_revenue": 0.0,
+          "pf": 13895.124106590367,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "binance-staked-sol",
+          "name": "Binance Staked SOL",
+          "category": "Staking/LST",
+          "market_cap": 1066651136.0,
+          "annual_fees": 110201211.63888888,
+          "annual_revenue": 15851954.055555554,
+          "pf": 9.67912348818123,
+          "pr": 67.28830605121368
+        },
+        {
+          "entity_id": "maple",
+          "name": "Maple Finance",
+          "category": "Lending",
+          "market_cap": 358636638.0,
+          "annual_fees": 106316932.33333333,
+          "annual_revenue": 11616897.583333332,
+          "pf": 3.3732786502489915,
+          "pr": 30.871980701158375
+        },
+        {
+          "entity_id": "doublezero-staked-sol",
+          "name": "DoubleZero",
+          "category": "Staking/LST",
+          "market_cap": 388516692.0,
+          "annual_fees": 81250715.5,
+          "annual_revenue": 4997910.527777778,
+          "pf": 4.781701793136825,
+          "pr": 77.73582376888733
+        },
+        {
+          "entity_id": "curve-dex",
+          "name": "Curve DAO",
+          "category": "DEX",
+          "market_cap": 423737498.0,
+          "annual_fees": 68514740.08333333,
+          "annual_revenue": 8846079.166666666,
+          "pf": 6.1846180469285175,
+          "pr": 47.90116502650186
+        },
+        {
+          "entity_id": "jupiter-staked-sol",
+          "name": "Jupiter Staked SOL",
+          "category": "Staking/LST",
+          "market_cap": 510386221.0,
+          "annual_fees": 55610809.916666664,
+          "annual_revenue": 2961026.0,
+          "pf": 9.177823911660678,
+          "pr": 172.36803087848602
+        },
+        {
+          "entity_id": "ondo-yield-assets",
+          "name": "Ondo",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1379133142.0,
+          "annual_fees": 54568607.166666664,
+          "annual_revenue": 23902041.22222222,
+          "pf": 25.273379945135307,
+          "pr": 57.69938764551169
+        },
+        {
+          "entity_id": "coinbase-wrapped-staked-eth",
+          "name": "Coinbase Wrapped Staked ETH",
+          "category": "Staking/LST",
+          "market_cap": 330627699.0,
+          "annual_fees": 47209385.916666664,
+          "annual_revenue": 4720940.416666666,
+          "pf": 7.003431469827193,
+          "pr": 70.03428762472026
+        },
+        {
+          "entity_id": "pancakeswap-amm",
+          "name": "PancakeSwap",
+          "category": "DEX",
+          "market_cap": 528282034.0,
+          "annual_fees": 44874574.19444444,
+          "annual_revenue": 14359815.805555554,
+          "pf": 11.772413298250356,
+          "pr": 36.788914367245376
+        },
+        {
+          "entity_id": "blackrock-buidl",
+          "name": "BlackRock USD Institutional Digital Liquidity Fund",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1706819617.0,
+          "annual_fees": 41071912.94444444,
+          "annual_revenue": 8579331.083333332,
+          "pf": 41.55685709863854,
+          "pr": 198.94553554597738
+        },
+        {
+          "entity_id": "jupiter-aggregator",
+          "name": "Jupiter",
+          "category": "DEX",
+          "market_cap": 632052760.0,
+          "annual_fees": 36224591.277777776,
+          "annual_revenue": 9996094.805555556,
+          "pf": 17.44816815608178,
+          "pr": 63.22996853218343
+        },
+        {
+          "entity_id": "virtuals-protocol",
+          "name": "Virtuals Protocol",
+          "category": "Other",
+          "market_cap": 422848089.0,
+          "annual_fees": 31258259.333333332,
+          "annual_revenue": 31258259.333333332,
+          "pf": 13.52756353099551,
+          "pr": 13.52756353099551
+        },
+        {
+          "entity_id": "arbitrum",
+          "name": "Arbitrum",
+          "category": "L1/L2",
+          "market_cap": 794496345.0,
+          "annual_fees": 19909567.805555556,
+          "annual_revenue": 19595183.166666664,
+          "pf": 39.905253230976925,
+          "pr": 40.54549213663471
+        },
+        {
+          "entity_id": "usd-ai",
+          "name": "USDai",
+          "category": "Stablecoin/RWA",
+          "market_cap": 619437717.0,
+          "annual_fees": 17688897.666666664,
+          "annual_revenue": 1916404.111111111,
+          "pf": 35.01844652350958,
+          "pr": 323.22917353838096
+        },
+        {
+          "entity_id": "CosmosHub",
+          "name": "Cosmos Hub",
+          "category": "L1/L2",
+          "market_cap": 981855750.0,
+          "annual_fees": 11380470.86111111,
+          "annual_revenue": 3082392.5555555555,
+          "pf": 86.27549439585653,
+          "pr": 318.5368937614226
+        },
+        {
+          "entity_id": "tether-gold",
+          "name": "Tether Gold",
+          "category": "Stablecoin/RWA",
+          "market_cap": 3500449440.0,
+          "annual_fees": 10103585.277777778,
+          "annual_revenue": 10103585.277777778,
+          "pf": 346.45616815834927,
+          "pr": 346.45616815834927
+        },
+        {
+          "entity_id": "avalanche",
+          "name": "Avalanche",
+          "category": "L1/L2",
+          "market_cap": 4375762773.0,
+          "annual_fees": 10041433.888888888,
+          "annual_revenue": 10041433.888888888,
+          "pf": 435.770709782982,
+          "pr": 435.770709782982
+        },
+        {
+          "entity_id": "justlend",
+          "name": "JUST",
+          "category": "Lending",
+          "market_cap": 374231084.0,
+          "annual_fees": 8497846.86111111,
+          "annual_revenue": 543412.0,
+          "pf": 44.03834172543191,
+          "pr": 688.6691571036341
+        },
+        {
+          "entity_id": "injective",
+          "name": "Injective",
+          "category": "Other",
+          "market_cap": 368140921.0,
+          "annual_fees": 6290629.0,
+          "annual_revenue": 6290629.0,
+          "pf": 58.52211615086504,
+          "pr": 58.52211615086504
+        },
+        {
+          "entity_id": "crvusd",
+          "name": "crvUSD",
+          "category": "Stablecoin/RWA",
+          "market_cap": 303671658.0,
+          "annual_fees": 5650613.666666666,
+          "annual_revenue": 3332291.833333333,
+          "pf": 53.74135906536642,
+          "pr": 91.12997095942629
+        },
+        {
+          "entity_id": "chainlink-requests",
+          "name": "Chainlink",
+          "category": "Infra",
+          "market_cap": 6887755099.0,
+          "annual_fees": 4690694.083333333,
+          "annual_revenue": 0.0,
+          "pf": 1468.387188896654,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "ton",
+          "name": "Toncoin",
+          "category": "Other",
+          "market_cap": 3348925535.0,
+          "annual_fees": 3931151.3888888885,
+          "annual_revenue": 1965559.472222222,
+          "pf": 851.894318917733,
+          "pr": 1703.8026996017434
+        },
+        {
+          "entity_id": "circle-usyc",
+          "name": "Circle USYC",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1668490296.0,
+          "annual_fees": 3443645.222222222,
+          "annual_revenue": 0.0,
+          "pf": 484.5128311223956,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "near",
+          "name": "NEAR Protocol",
+          "category": "L1/L2",
+          "market_cap": 1541925967.0,
+          "annual_fees": 2535989.583333333,
+          "annual_revenue": 2535989.583333333,
+          "pf": 608.0174686574521,
+          "pr": 608.0174686574521
+        },
+        {
+          "entity_id": "cardano",
+          "name": "Cardano",
+          "category": "Other",
+          "market_cap": 10997155249.0,
+          "annual_fees": 2380248.138888889,
+          "annual_revenue": 64465.08333333333,
+          "pf": 4620.1717666854365,
+          "pr": 170590.8792847808
+        },
+        {
+          "entity_id": "tbtc",
+          "name": "tBTC",
+          "category": "Other",
+          "market_cap": 478584212.0,
+          "annual_fees": 1474535.111111111,
+          "annual_revenue": 1474535.111111111,
+          "pf": 324.5661689529868,
+          "pr": 324.5661689529868
+        }
+      ],
+      "overall": {
+        "pf": {
+          "count": 36,
+          "p10": 3.1890246175421844,
+          "p25": 5.833888983480595,
+          "median": 30.145913234322443,
+          "p75": 208.48231049152642,
+          "p90": 729.9558937875926
+        },
+        "pr": {
+          "count": 32,
+          "p10": 5.862035307106417,
+          "p25": 39.60634769428737,
+          "median": 73.88505569680379,
+          "p75": 330.03866875432743,
+          "p90": 790.5751265619789
+        }
+      },
+      "by_category": {
+        "L1/L2": {
+          "pf": {
+            "count": 7,
+            "p10": 52.299058922186674,
+            "p25": 73.41854522275818,
+            "median": 169.78769100437296,
+            "p75": 521.8940892202171,
+            "p90": 5922.860123830623
+          },
+          "pr": {
+            "count": 6,
+            "p10": 50.553544093147266,
+            "p25": 125.05542047760053,
+            "median": 377.1538017722023,
+            "p75": 564.9557789388346,
+            "p90": 987.4548487790632
+          }
+        },
+        "Stablecoin/RWA": {
+          "pf": {
+            "count": 8,
+            "p10": 17.33120709404577,
+            "p25": 24.892336323323654,
+            "median": 38.287651811074056,
+            "p75": 126.92006133861213,
+            "p90": 387.87316704756313
+          },
+          "pr": {
+            "count": 7,
+            "p10": 44.1193147704625,
+            "p25": 68.96505941577306,
+            "median": 91.12997095942629,
+            "p75": 261.0873545421792,
+            "p90": 332.5199713863683
+          }
+        },
+        "Other": {
+          "pf": {
+            "count": 6,
+            "p10": 8.670258591991562,
+            "p25": 24.776201685962892,
+            "median": 191.54414255192592,
+            "p75": 720.0622814265464,
+            "p90": 2736.033042801585
+          },
+          "pr": {
+            "count": 6,
+            "p10": 8.670258591991562,
+            "p25": 24.776201685962892,
+            "median": 191.54414255192592,
+            "p75": 1358.9935669395543,
+            "p90": 86147.34099219127
+          }
+        },
+        "Infra": {
+          "pf": {
+            "count": 1,
+            "p10": 1468.387188896654,
+            "p25": 1468.387188896654,
+            "median": 1468.387188896654,
+            "p75": 1468.387188896654,
+            "p90": 1468.387188896654
+          },
+          "pr": {
+            "count": 0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "median": 0.0,
+            "p75": 0.0,
+            "p90": 0.0
+          }
+        },
+        "DEX": {
+          "pf": {
+            "count": 5,
+            "p10": 3.2619082052520456,
+            "p25": 3.7945219458488335,
+            "median": 6.1846180469285175,
+            "p75": 11.772413298250356,
+            "p90": 15.177866212949212
+          },
+          "pr": {
+            "count": 5,
+            "p10": 16.459665173810663,
+            "p25": 36.788914367245376,
+            "median": 47.90116502650186,
+            "p75": 63.22996853218343,
+            "p90": 506.43079464728356
+          }
+        },
+        "Lending": {
+          "pf": {
+            "count": 4,
+            "p10": 3.1252708044449564,
+            "p25": 3.2687168839137186,
+            "median": 3.360843900267122,
+            "p75": 13.539544419044722,
+            "p90": 31.838822802877043
+          },
+          "pr": {
+            "count": 3,
+            "p10": 10.18264409934889,
+            "p25": 17.941145325027446,
+            "median": 30.871980701158375,
+            "p75": 359.77056890239623,
+            "p90": 557.109721823139
+          }
+        },
+        "Staking/LST": {
+          "pf": {
+            "count": 5,
+            "p10": 2.1409691476064032,
+            "p25": 4.781701793136825,
+            "median": 7.003431469827193,
+            "p75": 9.177823911660678,
+            "p90": 9.478603657573009
+          },
+          "pr": {
+            "count": 5,
+            "p10": 29.19820680877277,
+            "p25": 67.28830605121368,
+            "median": 70.03428762472026,
+            "p75": 77.73582376888733,
+            "p90": 134.51514803464656
+          }
+        }
+      }
+    },
+    "365d": {
+      "by_protocol": [
+        {
+          "entity_id": "tether",
+          "name": "Tether",
+          "category": "Stablecoin/RWA",
+          "market_cap": 185186591580.0,
+          "annual_fees": 7392439025.0,
+          "annual_revenue": 7392439025.0,
+          "pf": 25.050810828974,
+          "pr": 25.050810828974
+        },
+        {
+          "entity_id": "lido",
+          "name": "Lido DAO",
+          "category": "Staking/LST",
+          "market_cap": 353216341.0,
+          "annual_fees": 821664066.0,
+          "annual_revenue": 82166401.0,
+          "pf": 0.4298792604129776,
+          "pr": 4.298792897111315
+        },
+        {
+          "entity_id": "uniswap-v3",
+          "name": "Uniswap",
+          "category": "DEX",
+          "market_cap": 2476697962.0,
+          "annual_fees": 663824491.0,
+          "annual_revenue": 1523118.0,
+          "pf": 3.7309529786541122,
+          "pr": 1626.0709688940713
+        },
+        {
+          "entity_id": "tron",
+          "name": "TRON",
+          "category": "L1/L2",
+          "market_cap": 26846549825.0,
+          "annual_fees": 552088430.0,
+          "annual_revenue": 552088430.0,
+          "pf": 48.62726397834492,
+          "pr": 48.62726397834492
+        },
+        {
+          "entity_id": "pump.fun",
+          "name": "Pump.fun",
+          "category": "Other",
+          "market_cap": 1481592043.0,
+          "annual_fees": 443844768.0,
+          "annual_revenue": 443844768.0,
+          "pf": 3.3380860828351593,
+          "pr": 3.3380860828351593
+        },
+        {
+          "entity_id": "solana",
+          "name": "Solana",
+          "category": "L1/L2",
+          "market_cap": 59226186952.0,
+          "annual_fees": 433734406.0,
+          "annual_revenue": 58301175.0,
+          "pf": 136.54943240080428,
+          "pr": 1015.8660944998106
+        },
+        {
+          "entity_id": "sky-lending",
+          "name": "Sky",
+          "category": "Lending",
+          "market_cap": 1439243046.0,
+          "annual_fees": 403094995.0,
+          "annual_revenue": 241204551.0,
+          "pf": 3.5704810624106114,
+          "pr": 5.966898385760557
+        },
+        {
+          "entity_id": "ethena-usde",
+          "name": "Ethena",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1110076484.0,
+          "annual_fees": 366242284.0,
+          "annual_revenue": 12765091.0,
+          "pf": 3.030989409185751,
+          "pr": 86.96189349531468
+        },
+        {
+          "entity_id": "morpho-v1",
+          "name": "Morpho",
+          "category": "Lending",
+          "market_cap": 703816913.0,
+          "annual_fees": 166231252.0,
+          "annual_revenue": 0.0,
+          "pf": 4.233962654627663,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "bitcoin",
+          "name": "Bitcoin",
+          "category": "L1/L2",
+          "market_cap": 1572632408872.0,
+          "annual_fees": 155616405.0,
+          "annual_revenue": 0.0,
+          "pf": 10105.826624590127,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "jupiter-aggregator",
+          "name": "Jupiter",
+          "category": "DEX",
+          "market_cap": 632052760.0,
+          "annual_fees": 142110731.0,
+          "annual_revenue": 36871725.0,
+          "pf": 4.447607549073828,
+          "pr": 17.14193626688201
+        },
+        {
+          "entity_id": "aerodrome-slipstream",
+          "name": "Aerodrome Finance",
+          "category": "DEX",
+          "market_cap": 364927468.0,
+          "annual_fees": 120634521.0,
+          "annual_revenue": 120634521.0,
+          "pf": 3.0250666639609736,
+          "pr": 3.0250666639609736
+        },
+        {
+          "entity_id": "binance-staked-sol",
+          "name": "Binance Staked SOL",
+          "category": "Staking/LST",
+          "market_cap": 1066651136.0,
+          "annual_fees": 96732589.0,
+          "annual_revenue": 15803662.0,
+          "pf": 11.02680231168009,
+          "pr": 67.49392235799526
+        },
+        {
+          "entity_id": "maple",
+          "name": "Maple Finance",
+          "category": "Lending",
+          "market_cap": 358636638.0,
+          "annual_fees": 71484123.0,
+          "annual_revenue": 7835577.0,
+          "pf": 5.01701109209943,
+          "pr": 45.77029081585185
+        },
+        {
+          "entity_id": "pancakeswap-amm",
+          "name": "PancakeSwap",
+          "category": "DEX",
+          "market_cap": 528282034.0,
+          "annual_fees": 68805181.0,
+          "annual_revenue": 22017592.0,
+          "pf": 7.6779397470082955,
+          "pr": 23.993633545394065
+        },
+        {
+          "entity_id": "jupiter-staked-sol",
+          "name": "Jupiter Staked SOL",
+          "category": "Staking/LST",
+          "market_cap": 510386221.0,
+          "annual_fees": 53753147.0,
+          "annual_revenue": 1685764.0,
+          "pf": 9.495001678692413,
+          "pr": 302.7625581042186
+        },
+        {
+          "entity_id": "curve-dex",
+          "name": "Curve DAO",
+          "category": "DEX",
+          "market_cap": 423737498.0,
+          "annual_fees": 45783568.0,
+          "annual_revenue": 10357526.0,
+          "pf": 9.255231003402793,
+          "pr": 40.91107258625274
+        },
+        {
+          "entity_id": "ondo-yield-assets",
+          "name": "Ondo",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1379133142.0,
+          "annual_fees": 43175988.0,
+          "annual_revenue": 21115172.0,
+          "pf": 31.942132789179023,
+          "pr": 65.31479554132925
+        },
+        {
+          "entity_id": "doublezero-staked-sol",
+          "name": "DoubleZero",
+          "category": "Staking/LST",
+          "market_cap": 388516692.0,
+          "annual_fees": 40833620.0,
+          "annual_revenue": 2514504.0,
+          "pf": 9.514627701389198,
+          "pr": 154.51027001746667
+        },
+        {
+          "entity_id": "coinbase-wrapped-staked-eth",
+          "name": "Coinbase Wrapped Staked ETH",
+          "category": "Staking/LST",
+          "market_cap": 330627699.0,
+          "annual_fees": 39682484.0,
+          "annual_revenue": 3968253.0,
+          "pf": 8.331829706023443,
+          "pr": 83.31820047764091
+        },
+        {
+          "entity_id": "virtuals-protocol",
+          "name": "Virtuals Protocol",
+          "category": "Other",
+          "market_cap": 422848089.0,
+          "annual_fees": 30672989.0,
+          "annual_revenue": 30672989.0,
+          "pf": 13.78568254303485,
+          "pr": 13.78568254303485
+        },
+        {
+          "entity_id": "blackrock-buidl",
+          "name": "BlackRock USD Institutional Digital Liquidity Fund",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1706819617.0,
+          "annual_fees": 27726544.0,
+          "annual_revenue": 9695147.0,
+          "pf": 61.559046702683176,
+          "pr": 176.04886413790322
+        },
+        {
+          "entity_id": "arbitrum",
+          "name": "Arbitrum",
+          "category": "L1/L2",
+          "market_cap": 794496345.0,
+          "annual_fees": 16912560.0,
+          "annual_revenue": 16524999.0,
+          "pf": 46.97670518242064,
+          "pr": 48.07845041321939
+        },
+        {
+          "entity_id": "CosmosHub",
+          "name": "Cosmos Hub",
+          "category": "L1/L2",
+          "market_cap": 981855750.0,
+          "annual_fees": 12199440.0,
+          "annual_revenue": 3883319.0,
+          "pf": 80.48367384076646,
+          "pr": 252.83932378462856
+        },
+        {
+          "entity_id": "usd-ai",
+          "name": "USDai",
+          "category": "Stablecoin/RWA",
+          "market_cap": 619437717.0,
+          "annual_fees": 8906673.0,
+          "annual_revenue": 963412.0,
+          "pf": 69.5475984130101,
+          "pr": 642.9624262516971
+        },
+        {
+          "entity_id": "avalanche",
+          "name": "Avalanche",
+          "category": "L1/L2",
+          "market_cap": 4375762773.0,
+          "annual_fees": 8229773.0,
+          "annual_revenue": 8229773.0,
+          "pf": 531.6990848957803,
+          "pr": 531.6990848957803
+        },
+        {
+          "entity_id": "injective",
+          "name": "Injective",
+          "category": "Other",
+          "market_cap": 368140921.0,
+          "annual_fees": 7575370.0,
+          "annual_revenue": 7575370.0,
+          "pf": 48.597087799011796,
+          "pr": 48.597087799011796
+        },
+        {
+          "entity_id": "justlend",
+          "name": "JUST",
+          "category": "Lending",
+          "market_cap": 374231084.0,
+          "annual_fees": 7455729.0,
+          "annual_revenue": 469653.0,
+          "pf": 50.19376160265482,
+          "pr": 796.824642874633
+        },
+        {
+          "entity_id": "ton",
+          "name": "Toncoin",
+          "category": "Other",
+          "market_cap": 3348925535.0,
+          "annual_fees": 5778421.0,
+          "annual_revenue": 2889198.0,
+          "pf": 579.5572068909482,
+          "pr": 1159.119428644212
+        },
+        {
+          "entity_id": "crvusd",
+          "name": "crvUSD",
+          "category": "Stablecoin/RWA",
+          "market_cap": 303671658.0,
+          "annual_fees": 5285689.0,
+          "annual_revenue": 3339591.0,
+          "pf": 57.451669593122105,
+          "pr": 90.93079302225931
+        },
+        {
+          "entity_id": "tether-gold",
+          "name": "Tether Gold",
+          "category": "Stablecoin/RWA",
+          "market_cap": 3500449440.0,
+          "annual_fees": 4982590.0,
+          "annual_revenue": 4982590.0,
+          "pf": 702.5361187655416,
+          "pr": 702.5361187655416
+        },
+        {
+          "entity_id": "chainlink-requests",
+          "name": "Chainlink",
+          "category": "Infra",
+          "market_cap": 6887755099.0,
+          "annual_fees": 3832376.0,
+          "annual_revenue": 134647.0,
+          "pf": 1797.2545227816895,
+          "pr": 51154.16681396541
+        },
+        {
+          "entity_id": "near",
+          "name": "NEAR Protocol",
+          "category": "L1/L2",
+          "market_cap": 1541925967.0,
+          "annual_fees": 3101669.0,
+          "annual_revenue": 3101669.0,
+          "pf": 497.1278260188305,
+          "pr": 497.1278260188305
+        },
+        {
+          "entity_id": "cardano",
+          "name": "Cardano",
+          "category": "Other",
+          "market_cap": 10997155249.0,
+          "annual_fees": 2879339.0,
+          "annual_revenue": 31791.0,
+          "pf": 3819.333273713168,
+          "pr": 345920.3941052499
+        },
+        {
+          "entity_id": "circle-usyc",
+          "name": "Circle USYC",
+          "category": "Stablecoin/RWA",
+          "market_cap": 1668490296.0,
+          "annual_fees": 2800028.0,
+          "annual_revenue": 0.0,
+          "pf": 595.8834325942455,
+          "pr": 0.0
+        },
+        {
+          "entity_id": "tbtc",
+          "name": "tBTC",
+          "category": "Other",
+          "market_cap": 478584212.0,
+          "annual_fees": 1709723.0,
+          "annual_revenue": 1709723.0,
+          "pf": 279.91915181582044,
+          "pr": 279.91915181582044
+        },
+        {
+          "entity_id": "aave-v2",
+          "name": "Aave",
+          "category": "Lending",
+          "market_cap": 1948931361.0,
+          "annual_fees": 1556568.0,
+          "annual_revenue": 1189593.0,
+          "pf": 1252.0695279615154,
+          "pr": 1638.3177784334641
+        },
+        {
+          "entity_id": "aptos",
+          "name": "Aptos",
+          "category": "L1/L2",
+          "market_cap": 973987157.0,
+          "annual_fees": 1215193.0,
+          "annual_revenue": 0.0,
+          "pf": 801.5082024007709,
+          "pr": 0.0
+        }
+      ],
+      "overall": {
+        "pf": {
+          "count": 38,
+          "p10": 3.5007625685379757,
+          "p25": 7.841412236762082,
+          "median": 47.78689649071622,
+          "p75": 442.82565746807796,
+          "p90": 936.6766000689962
+        },
+        "pr": {
+          "count": 34,
+          "p10": 8.312533632942849,
+          "p25": 42.12587714365252,
+          "median": 88.946343258787,
+          "p75": 615.1465909127179,
+          "p90": 1485.9855068191132
+        }
+      },
+      "by_category": {
+        "L1/L2": {
+          "pf": {
+            "count": 8,
+            "p10": 48.13209633956764,
+            "p25": 72.51957137516106,
+            "median": 316.8386292098174,
+            "p75": 599.1513642720279,
+            "p90": 3592.8037290575758
+          },
+          "pr": {
+            "count": 6,
+            "p10": 48.35285719578216,
+            "p25": 99.68027892991583,
+            "median": 374.9835749017295,
+            "p75": 523.0562701765429,
+            "p90": 773.7825896977954
+          }
+        },
+        "Stablecoin/RWA": {
+          "pf": {
+            "count": 8,
+            "p10": 18.444864403037528,
+            "p25": 30.21930229912777,
+            "median": 59.50535814790264,
+            "p75": 201.13155695831895,
+            "p90": 627.8792384456343
+          },
+          "pr": {
+            "count": 7,
+            "p10": 49.20920165638715,
+            "p25": 76.13834451832196,
+            "median": 90.93079302225931,
+            "p75": 409.5056451948002,
+            "p90": 666.7919032572349
+          }
+        },
+        "Other": {
+          "pf": {
+            "count": 6,
+            "p10": 8.561884312935005,
+            "p25": 22.488533857029086,
+            "median": 164.2581198074161,
+            "p75": 504.6476931221663,
+            "p90": 2199.445240302058
+          },
+          "pr": {
+            "count": 6,
+            "p10": 8.561884312935005,
+            "p25": 22.488533857029086,
+            "median": 164.2581198074161,
+            "p75": 939.319359437114,
+            "p90": 173539.75676694704
+          }
+        },
+        "Infra": {
+          "pf": {
+            "count": 1,
+            "p10": 1797.2545227816895,
+            "p25": 1797.2545227816895,
+            "median": 1797.2545227816895,
+            "p75": 1797.2545227816895,
+            "p90": 1797.2545227816895
+          },
+          "pr": {
+            "count": 1,
+            "p10": 51154.16681396541,
+            "p25": 51154.16681396541,
+            "median": 51154.16681396541,
+            "p75": 51154.16681396541,
+            "p90": 51154.16681396541
+          }
+        },
+        "DEX": {
+          "pf": {
+            "count": 5,
+            "p10": 3.3074211898382293,
+            "p25": 3.7309529786541122,
+            "median": 4.447607549073828,
+            "p75": 7.6779397470082955,
+            "p90": 8.624314500844994
+          },
+          "pr": {
+            "count": 5,
+            "p10": 8.671814505129388,
+            "p25": 17.14193626688201,
+            "median": 23.993633545394065,
+            "p75": 40.91107258625274,
+            "p90": 992.0070103709439
+          }
+        },
+        "Lending": {
+          "pf": {
+            "count": 5,
+            "p10": 3.835873699297432,
+            "p25": 4.233962654627663,
+            "median": 5.01701109209943,
+            "p75": 50.19376160265482,
+            "p90": 771.3192214179712
+          },
+          "pr": {
+            "count": 4,
+            "p10": 17.907916114787945,
+            "p25": 35.81944270832902,
+            "median": 421.2974668452424,
+            "p75": 1007.1979267643408,
+            "p90": 1385.8698377658147
+          }
+        },
+        "Staking/LST": {
+          "pf": {
+            "count": 5,
+            "p10": 3.590659438657164,
+            "p25": 8.331829706023443,
+            "median": 9.495001678692413,
+            "p75": 9.514627701389198,
+            "p90": 10.421932467563733
+          },
+          "pr": {
+            "count": 5,
+            "p10": 29.57684468146489,
+            "p25": 67.49392235799526,
+            "median": 83.31820047764091,
+            "p75": 154.51027001746667,
+            "p90": 243.46164286951785
+          }
+        }
+      }
+    }
+  },
+  "monthly_series": [
+    {
+      "month": "2025-02",
+      "fees": 1037922619.0,
+      "revenue": 714195360.0,
+      "market_cap": 2285841430802.0356,
+      "pf_ratio": 183.5269628131783
+    },
+    {
+      "month": "2025-03",
+      "fees": 929719069.0,
+      "revenue": 701934437.0,
+      "market_cap": 2050163022572.7097,
+      "pf_ratio": 183.7618741449368
+    },
+    {
+      "month": "2025-04",
+      "fees": 897656674.0,
+      "revenue": 694830150.0,
+      "market_cap": 2068598658830.1,
+      "pf_ratio": 192.0369185259074
+    },
+    {
+      "month": "2025-05",
+      "fees": 1009180939.0,
+      "revenue": 753224968.0,
+      "market_cap": 2457410528871.7744,
+      "pf_ratio": 202.92120354773618
+    },
+    {
+      "month": "2025-06",
+      "fees": 947150333.0,
+      "revenue": 743159491.0,
+      "market_cap": 2488236046374.3667,
+      "pf_ratio": 218.92301215559047
+    },
+    {
+      "month": "2025-07",
+      "fees": 1052411048.0,
+      "revenue": 781382541.0,
+      "market_cap": 2725959353565.4194,
+      "pf_ratio": 215.8503370859567
+    },
+    {
+      "month": "2025-08",
+      "fees": 1166425718.0,
+      "revenue": 842796841.0,
+      "market_cap": 2756706909909.161,
+      "pf_ratio": 196.9483116504496
+    },
+    {
+      "month": "2025-09",
+      "fees": 1123735754.0,
+      "revenue": 812986520.0,
+      "market_cap": 2754893788029.067,
+      "pf_ratio": 204.2957888619032
+    },
+    {
+      "month": "2025-10",
+      "fees": 1190307635.0,
+      "revenue": 857972300.0,
+      "market_cap": 2745491304810.9033,
+      "pf_ratio": 192.21160592452662
+    },
+    {
+      "month": "2025-11",
+      "fees": 1067069162.0,
+      "revenue": 810475288.0,
+      "market_cap": 2332085124429.033,
+      "pf_ratio": 182.12542725112766
+    },
+    {
+      "month": "2025-12",
+      "fees": 1009321693.0,
+      "revenue": 794786616.0,
+      "market_cap": 2163973551484.1292,
+      "pf_ratio": 178.6656628317847
+    },
+    {
+      "month": "2026-01",
+      "fees": 850869447.0,
+      "revenue": 617414949.0,
+      "market_cap": 2201837926461.0,
+      "pf_ratio": 215.64588377063913
+    }
+  ],
+  "category_mapping_top": [
+    {
+      "entity_id": "tether",
+      "category": "Stablecoin/RWA"
+    },
+    {
+      "entity_id": "lido",
+      "category": "Staking/LST"
+    },
+    {
+      "entity_id": "sky-lending",
+      "category": "Lending"
+    },
+    {
+      "entity_id": "uniswap-v3",
+      "category": "DEX"
+    },
+    {
+      "entity_id": "pump.fun",
+      "category": "Other"
+    },
+    {
+      "entity_id": "solana",
+      "category": "L1/L2"
+    },
+    {
+      "entity_id": "tron",
+      "category": "L1/L2"
+    },
+    {
+      "entity_id": "ethena-usde",
+      "category": "Stablecoin/RWA"
+    },
+    {
+      "entity_id": "morpho-v1",
+      "category": "Lending"
+    },
+    {
+      "entity_id": "maple",
+      "category": "Lending"
+    },
+    {
+      "entity_id": "doublezero-staked-sol",
+      "category": "Staking/LST"
+    },
+    {
+      "entity_id": "binance-staked-sol",
+      "category": "Staking/LST"
+    },
+    {
+      "entity_id": "bitcoin",
+      "category": "L1/L2"
+    },
+    {
+      "entity_id": "aerodrome-slipstream",
+      "category": "DEX"
+    },
+    {
+      "entity_id": "curve-dex",
+      "category": "DEX"
+    },
+    {
+      "entity_id": "ondo-yield-assets",
+      "category": "Stablecoin/RWA"
+    },
+    {
+      "entity_id": "blackrock-buidl",
+      "category": "Stablecoin/RWA"
+    },
+    {
+      "entity_id": "coinbase-wrapped-staked-eth",
+      "category": "Staking/LST"
+    },
+    {
+      "entity_id": "jupiter-staked-sol",
+      "category": "Staking/LST"
+    },
+    {
+      "entity_id": "tether-gold",
+      "category": "Stablecoin/RWA"
+    },
+    {
+      "entity_id": "pancakeswap-amm",
+      "category": "DEX"
+    },
+    {
+      "entity_id": "usd-ai",
+      "category": "Stablecoin/RWA"
+    },
+    {
+      "entity_id": "virtuals-protocol",
+      "category": "Other"
+    },
+    {
+      "entity_id": "justlend",
+      "category": "Lending"
+    },
+    {
+      "entity_id": "arbitrum",
+      "category": "L1/L2"
+    }
+  ],
+  "notes": {
+    "min_annualized_threshold": 1000000,
+    "market_cap_source": "CoinGecko top200 snapshot",
+    "market_cap_series_source": "Santiment market cap series (matched slugs)"
+  }
+}

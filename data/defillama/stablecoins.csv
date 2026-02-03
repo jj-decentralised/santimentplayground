@@ -1,0 +1,2 @@
+# Optional override list of CoinGecko ids for stablecoins.
+# One id per line. Leave empty to rely on CoinGecko category=stablecoins.

@@ -1,0 +1,58 @@
+[
+  {
+    "company": "Robinhood",
+    "market_cap_b": 89.45,
+    "revenue_b": 2.951,
+    "fiscal_year": "FY2024",
+    "mcap_source": "StockAnalysis",
+    "ps": 30.311758725855643
+  },
+  {
+    "company": "CME Group",
+    "market_cap_b": 104.19,
+    "revenue_b": 6.1,
+    "fiscal_year": "FY2024",
+    "mcap_source": "CompaniesMarketCap",
+    "ps": 17.08032786885246
+  },
+  {
+    "company": "Intercontinental Exchange",
+    "market_cap_b": 99.47,
+    "revenue_b": 9.3,
+    "fiscal_year": "FY2024",
+    "mcap_source": "CompaniesMarketCap",
+    "ps": 10.695698924731182
+  },
+  {
+    "company": "Nasdaq",
+    "market_cap_b": 55.59,
+    "revenue_b": 4.649,
+    "fiscal_year": "FY2024",
+    "mcap_source": "CompaniesMarketCap",
+    "ps": 11.957410195741021
+  },
+  {
+    "company": "Charles Schwab",
+    "market_cap_b": 188.27,
+    "revenue_b": 19.606,
+    "fiscal_year": "FY2024",
+    "mcap_source": "CompaniesMarketCap",
+    "ps": 9.602672651229215
+  },
+  {
+    "company": "Electronic Arts",
+    "market_cap_b": 51.07,
+    "revenue_b": 7.463,
+    "fiscal_year": "FY2025",
+    "mcap_source": "CompaniesMarketCap",
+    "ps": 6.843092590111215
+  },
+  {
+    "company": "Take-Two Interactive",
+    "market_cap_b": 45.18,
+    "revenue_b": 5.6336,
+    "fiscal_year": "FY2025",
+    "mcap_source": "CompaniesMarketCap",
+    "ps": 8.01973871059358
+  }
+]

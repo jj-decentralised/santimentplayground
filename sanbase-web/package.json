@@ -1,0 +1,31 @@
+{
+  "name": "sanbase-econ-lab",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "predev": "node scripts/sync-precomputed.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/sync-precomputed.mjs",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "echarts": "^5.5.1",
+    "echarts-for-react": "^3.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vercel/node": "^3.2.15",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.11",
+    "vitest": "^2.1.8"
+  }
+}
+

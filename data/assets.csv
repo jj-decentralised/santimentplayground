@@ -1,0 +1,101 @@
+slug,name,ticker
+bitcoin,Bitcoin,BTC
+ethereum,Ethereum,ETH
+bnb-tether,Tether [on BNB],USDT
+a-tether,Tether [on Avalanche],USDT
+p-tether,Tether [on Polygon],USDT
+o-tether,Tether [on Optimism],USDT
+tether,Tether [on Ethereum],USDT
+sol-tether,Tether [on Solana],USDT
+arb-tether,Tether [on Arbitrum],USDT
+chain-key-usdt, Chain-key USDT,CKUSDT
+binance-coin,BNB,BNB
+xrp,XRP Ledger,XRP
+a-usd-coin,USD Coin [on Avalanche],USDC
+arb-usd-coin,USD Coin [on Arbitrum],USDC
+chain-key-usdc,  Chain-key USDC,CKUSDC
+o-usd-coin,USD Coin [on Optimism],USDC
+usd-coin,USD Coin [on Ethereum],USDC
+sol-usd-coin,USD Coin [on Solana],USDC
+p-usd-coin,USD Coin [on Polygon],USDC
+bnb-usd-coin,USD Coin [on BNB],USDC
+solana,Solana,SOL
+usd-coin-bridged-zed20,USD Coin Bridged ZED20,USDC.z
+bazaars,Bazaars,BZR
+tron,TRON,TRX
+wrapped-tron,Wrapped TRON,WTRX
+steth,Lido Staked ETH,stETH
+dogecoin,Dogecoin,DOGE
+ugold-inc,UGOLD Inc.,UGOLD
+hyperliquid,Hyperliquid,HYPE
+cardano,Cardano,ADA
+bitcoin-cash,Bitcoin Cash,BCH
+lido-finance-wsteth,Lido wstETH,WSTETH
+o-wrapped-bitcoin,Wrapped Bitcoin [on Optimism],WBTC
+p-wrapped-bitcoin,Wrapped Bitcoin [on Polygon],WBTC
+wrapped-bitcoin,Wrapped Bitcoin [on Ethereum],WBTC
+arb-wrapped-bitcoin,Wrapped Bitcoin [on Arbitrum],WBTC
+sora-grok,SORA GROK,GROK
+usds,Sky Dollar,USDS
+meta-games-coin,Meta Games Coin,MGC
+unus-sed-leo,UNUS SED LEO,LEO
+p-weth,WETH [on Polygon],WETH
+weth,WETH [ERC20],WETH
+arb-weth,WETH [on Arbitrum],WETH
+o-weth,WETH [on Optimism],WETH
+wrapped-eeth,Wrapped eETH,weETH
+canton-network,Canton,CC
+monero,Monero,XMR
+chainlink,ChainLink,LINK
+ethena-usde,Ethena USDe,USDe
+stellar,Stellar,XLM
+bnb-insurance,insurance,INSURANCE
+arb-multi-collateral-dai,Dai [on Arbitrum],DAI
+o-multi-collateral-dai,Dai [on Optimism],DAI
+bnb-multi-collateral-dai,Dai [on BNB],DAI
+a-multi-collateral-dai,Dai [on Avalanche],DAI
+p-multi-collateral-dai,Dai [on Polygon],DAI
+multi-collateral-dai,Dai [on Ethereum],DAI
+rzcoin,RZcoin,RZ
+bitcoin-bep2,Bitcoin BEP2,BTCB
+usd1,World Liberty Financial USD,USD1
+zcash,Zcash,ZEC
+litecoin,Litecoin,LTC
+whitebit-token,WhiteBIT Token,WBT
+sui,Sui,SUI
+avalanche,Avalanche,AVAX
+shiba-inu,SHIBA INU,SHIB
+hedera-hashgraph,Hedera,HBAR
+ethena-staked-usde,Ethena Staked USDe,sUSDe
+ryo-coin,RYO Coin,RYO
+paypal-usd,PayPal USD,PYUSD
+world-liberty-financial-wlfi,World Liberty Financial,WLFI
+toncoin,Toncoin,TON
+crypto-com-coin,Cronos,CRO
+arb-rain,Rain,RAIN
+bnb-tethereum,Tethereum,T99
+polkadot-new,Polkadot,DOT
+p-uniswap,Uniswap [on Polygon],UNI
+uniswap,Uniswap [on Ethereum],UNI
+mantle,Mantle,MNT
+tether-gold,Tether Gold,XAUt
+jewelry-token,Jewelry Token,JEWELRY
+bitget-token-new,Bitget Token,BGB
+pax-gold,PAX Gold,PAXG
+bittensor,Bittensor,TAO
+o-aave,Aave [on Optimism],AAVE
+p-aave,Aave [on Polygon],AAVE
+aave,Aave [on Ethereum],AAVE
+falcon-finance,Falcon USD,USDf
+bnb-memecore,MemeCore,M
+okb,OKB,OKB
+bfusd,BFUSD,BFUSD
+pepe,Pepe,PEPE
+global-dollar-usdg,Global Dollar,USDG
+jupiter-perps-lp,Jupiter Perps LP,JLP
+near-protocol,NEAR Protocol,NEAR
+edelcoin,Edelcoin,EDLC
+bnb-myx-finance,MYX Finance,MYX
+ethereum-classic,Ethereum Classic,ETC
+bnb-aster,Aster,ASTER
+jito-staked-sol,Jito Staked SOL,JITOSOL

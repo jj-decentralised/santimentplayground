@@ -1,0 +1,97 @@
+{
+  "auth": {
+    "base_url": "https://pro-api.llama.fi",
+    "key_in_path": true
+  },
+  "endpoints": {
+    "protocols_path": "/api/protocols",
+    "chains_path": "/api/v2/chains"
+  },
+  "metrics": [
+    {
+      "name": "fees",
+      "path": "/api/summary/fees/{protocol}",
+      "params": {
+        "dataType": "dailyFees"
+      },
+      "mode": "per_entity",
+      "series_path": [],
+      "series_format": "auto",
+      "timestamp_unit": "auto",
+      "timestamp_field": null,
+      "value_field": null,
+      "entity_type": "protocol",
+      "entity_placeholder": "protocol",
+      "entity_list_path": null,
+      "entity_id_field": null
+    },
+    {
+      "name": "revenue",
+      "path": "/api/summary/fees/{protocol}",
+      "params": {
+        "dataType": "dailyRevenue"
+      },
+      "mode": "per_entity",
+      "series_path": [],
+      "series_format": "auto",
+      "timestamp_unit": "auto",
+      "timestamp_field": null,
+      "value_field": null,
+      "entity_type": "protocol",
+      "entity_placeholder": "protocol",
+      "entity_list_path": null,
+      "entity_id_field": null
+    },
+    {
+      "name": "holders_revenue",
+      "path": "/api/summary/fees/{protocol}",
+      "params": {
+        "dataType": "dailyHoldersRevenue"
+      },
+      "mode": "per_entity",
+      "series_path": [],
+      "series_format": "auto",
+      "timestamp_unit": "auto",
+      "timestamp_field": null,
+      "value_field": null,
+      "entity_type": "protocol",
+      "entity_placeholder": "protocol",
+      "entity_list_path": null,
+      "entity_id_field": null
+    },
+    {
+      "name": "derivatives_volume",
+      "path": "/api/summary/derivatives/{protocol}",
+      "params": {},
+      "mode": "per_entity",
+      "series_path": [
+        "dailyVolume"
+      ],
+      "series_format": "objects",
+      "timestamp_unit": "seconds",
+      "timestamp_field": "date",
+      "value_field": "volume",
+      "entity_type": "protocol",
+      "entity_placeholder": "protocol",
+      "entity_list_path": null,
+      "entity_id_field": null
+    },
+    {
+      "name": "derivatives_open_interest",
+      "path": "/api/summary/derivatives/{protocol}",
+      "params": {},
+      "mode": "per_entity",
+      "series_path": [
+        "dailyVolume"
+      ],
+      "series_format": "objects",
+      "timestamp_unit": "seconds",
+      "timestamp_field": "date",
+      "value_field": "openInterest",
+      "entity_type": "protocol",
+      "entity_placeholder": "protocol",
+      "entity_list_path": null,
+      "entity_id_field": null
+    }
+  ]
+}

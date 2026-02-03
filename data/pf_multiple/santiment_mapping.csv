@@ -1,0 +1,201 @@
+coin_id,coin_symbol,coin_name,santiment_slug,santiment_match_method
+bitcoin,btc,Bitcoin,bitcoin,slug
+ethereum,eth,Ethereum,ethereum,slug
+tether,usdt,Tether,tether,slug
+binancecoin,bnb,BNB,binance-coin,ticker
+ripple,xrp,XRP,,unmatched
+usd-coin,usdc,USDC,usd-coin,slug
+solana,sol,Solana,solana,slug
+tron,trx,TRON,tron,slug
+staked-ether,steth,Lido Staked Ether,steth,ticker
+dogecoin,doge,Dogecoin,dogecoin,slug
+figure-heloc,figr_heloc,Figure Heloc,,unmatched
+whitebit,wbt,WhiteBIT Coin,whitebit-token,ticker
+cardano,ada,Cardano,cardano,slug
+bitcoin-cash,bch,Bitcoin Cash,bitcoin-cash,slug
+wrapped-steth,wsteth,Wrapped stETH,lido-finance-wsteth,ticker
+wrapped-bitcoin,wbtc,Wrapped Bitcoin,wrapped-bitcoin,slug
+usds,usds,USDS,usds,slug
+binance-bridged-usdt-bnb-smart-chain,bsc-usd,Binance Bridged USDT (BNB Smart Chain),,unmatched
+hyperliquid,hype,Hyperliquid,hyperliquid,slug
+wrapped-beacon-eth,wbeth,Wrapped Beacon ETH,,unmatched
+leo-token,leo,LEO Token,unus-sed-leo,ticker
+wrapped-eeth,weeth,Wrapped eETH,wrapped-eeth,slug
+canton-network,cc,Canton,canton-network,slug
+monero,xmr,Monero,monero,slug
+chainlink,link,Chainlink,chainlink,slug
+ethena-usde,usde,Ethena USDe,ethena-usde,slug
+coinbase-wrapped-btc,cbbtc,Coinbase Wrapped BTC,,unmatched
+stellar,xlm,Stellar,stellar,slug
+weth,weth,WETH,weth,slug
+usd1-wlfi,usd1,USD1,usd1,ticker
+zcash,zec,Zcash,zcash,slug
+litecoin,ltc,Litecoin,litecoin,slug
+usdt0,usdt0,USDT0,,unmatched
+sui,sui,Sui,sui,slug
+avalanche-2,avax,Avalanche,avalanche,ticker
+dai,dai,Dai,,unmatched
+susds,susds,sUSDS,,unmatched
+shiba-inu,shib,Shiba Inu,shiba-inu,slug
+hedera-hashgraph,hbar,Hedera,hedera-hashgraph,slug
+ethena-staked-usde,susde,Ethena Staked USDe,ethena-staked-usde,slug
+world-liberty-financial,wlfi,World Liberty Financial,world-liberty-financial-wlfi,ticker
+paypal-usd,pyusd,PayPal USD,paypal-usd,slug
+tether-gold,xaut,Tether Gold,tether-gold,slug
+the-open-network,ton,Toncoin,toncoin,ticker+name
+crypto-com-chain,cro,Cronos,crypto-com-coin,ticker
+rain,rain,Rain,arb-rain,ticker+name
+memecore,m,MemeCore,bnb-memecore,ticker
+polkadot,dot,Polkadot,polkadot-new,ticker
+uniswap,uni,Uniswap,uniswap,slug
+mantle,mnt,Mantle,mantle,slug
+pax-gold,paxg,PAX Gold,pax-gold,slug
+bitget-token,bgb,Bitget Token,bitget-token-new,ticker
+falcon-finance,usdf,Falcon USD,falcon-finance,slug
+aave,aave,Aave,aave,slug
+bittensor,tao,Bittensor,bittensor,slug
+okb,okb,OKB,okb,slug
+pepe,pepe,Pepe,pepe,slug
+blackrock-usd-institutional-digital-liquidity-fund,buidl,BlackRock USD Institutional Digital Liquidity Fund,,unmatched
+hashnote-usyc,usyc,Circle USYC,,unmatched
+htx-dao,htx,HTX DAO,,unmatched
+global-dollar,usdg,Global Dollar,global-dollar-usdg,ticker
+jupiter-perpetuals-liquidity-provider-token,jlp,Jupiter Perpetuals Liquidity Provider Token,jupiter-perps-lp,ticker
+near,near,NEAR Protocol,near-protocol,ticker
+ethereum-classic,etc,Ethereum Classic,ethereum-classic,slug
+jito-staked-sol,jitosol,Jito Staked SOL,jito-staked-sol,slug
+pump-fun,pump,Pump.fun,sol-pump-fun,ticker+name
+syrupusdc,syrupusdc,syrupUSDC,,unmatched
+internet-computer,icp,Internet Computer,internet-computer,slug
+ripple-usd,rlusd,Ripple USD,ripple-usd,slug
+aster-2,aster,Aster,bnb-aster,ticker
+sky,sky,Sky,sky,slug
+kelp-dao-restaked-eth,rseth,Kelp DAO Restaked ETH,kelp-dao-restaked-eth,slug
+binance-peg-weth,weth,Binance-Peg WETH,,unmatched
+wrapped-solana,sol,Wrapped SOL,solana,ticker
+pi-network,pi,Pi Network,,unmatched
+ondo-finance,ondo,Ondo,ondo-finance,slug
+bfusd,bfusd,BFUSD,bfusd,slug
+binance-bridged-usdc-bnb-smart-chain,usdc,Binance Bridged USDC (BNB Smart Chain),,unmatched
+kucoin-shares,kcs,KuCoin,kucoin-shares,slug
+wbnb,wbnb,Wrapped BNB,wbnb,slug
+polygon-ecosystem-token,pol,POL (ex-MATIC),polygon-ecosystem-token,slug
+hash-2,hash,Provenance Blockchain,,unmatched
+myx-finance,myx,MYX Finance,bnb-myx-finance,ticker
+worldcoin-wld,wld,Worldcoin,,unmatched
+gatechain-token,gt,Gate,gatechain-token,slug
+ethena,ena,Ethena,ethena,slug
+binance-staked-sol,bnsol,Binance Staked SOL,,unmatched
+usdd,usdd,USDD,usdd,slug
+official-trump,trump,Official Trump,official-trump,slug
+quant-network,qnt,Quant,quant,ticker
+cosmos,atom,Cosmos Hub,cosmos,slug
+aptos,apt,Aptos,aptos,slug
+rocket-pool-eth,reth,Rocket Pool ETH,rocket-pool-eth,slug
+algorand,algo,Algorand,algorand,slug
+lombard-staked-btc,lbtc,Lombard Staked BTC,lightning-bitcoin,ticker
+kaspa,kas,Kaspa,kaspa,slug
+usdtb,usdtb,USDtb,ethena-labs-usdtb,ticker
+bridged-usdc-polygon-pos-bridge,usdc.e,Polygon Bridged USDC (Polygon PoS),,unmatched
+ignition-fbtc,fbtc,Function FBTC,fbtc,ticker
+kinetic-staked-hype,khype,Kinetiq Staked HYPE,,unmatched
+flare-networks,flr,Flare,flare,ticker
+render-token,render,Render,render,ticker
+superstate-short-duration-us-government-securities-fund-ustb,ustb,Superstate Short Duration U.S. Government Securities Fund (USTB),,unmatched
+filecoin,fil,Filecoin,file-coin,ticker
+syrupusdt,syrupusdt,syrupUSDT,,unmatched
+nexo,nexo,NEXO,nexo,slug
+midnight-3,night,Midnight,midnight-network,ticker
+arbitrum,arb,Arbitrum,arb-arbitrum,ticker
+wrappedm-by-m0,wm,WrappedM by M0,,unmatched
+vechain,vet,VeChain,vechain,slug
+janus-henderson-anemoy-aaa-clo-fund,jaaa,Janus Henderson Anemoy AAA CLO Fund,,unmatched
+xdce-crowd-sale,xdc,XDC Network,xdc-network,ticker+name
+morpho,morpho,Morpho,morpho,slug
+ondo-us-dollar-yield,usdy,Ondo US Dollar Yield,ondo-us-dollar-yield,slug
+ousg,ousg,OUSG,,unmatched
+mantle-staked-ether,meth,Mantle Staked Ether,mantle-staked-ether,slug
+eutbl,eutbl,Spiko EU T-Bills Money Market Fund,,unmatched
+solv-btc,solvbtc,Solv Protocol BTC,,unmatched
+polygon-pos-bridged-dai-polygon-pos,dai,Polygon PoS Bridged DAI (Polygon POS),,unmatched
+bonk,bonk,Bonk,bonk1,ticker
+jupiter-exchange-solana,jup,Jupiter,jupiter-ag,ticker
+liquid-staked-ethereum,lseth,Liquid Staked ETH,liquid-staked-eth,ticker
+usdai,usdai,USDai,,unmatched
+beldex,bdx,Beldex,bnb-beldex,ticker
+arbitrum-bridged-wbtc-arbitrum-one,wbtc,Arbitrum Bridged WBTC (Arbitrum One),,unmatched
+clbtc,clbtc,clBTC,,unmatched
+sei-network,sei,Sei,sei,ticker
+wrapped-flare,wflr,Wrapped Flare,,unmatched
+usual-usd,usd0,Usual USD,usual-usd,slug
+janus-henderson-anemoy-treasury-fund,jtrsy,Janus Henderson Anemoy Treasury Fund,,unmatched
+dash,dash,Dash,dash,slug
+l2-standard-bridged-weth-base,weth,L2 Standard Bridged WETH (Base),,unmatched
+blockstack,stx,Stacks,blockstack,slug
+stakewise-v3-oseth,oseth,StakeWise Staked ETH,staked-eth,ticker
+pancakeswap-token,cake,PancakeSwap,bnb-pancakeswap,ticker
+renzo-restaked-eth,ezeth,Renzo Restaked ETH,renzo-restaked-eth,slug
+binance-peg-xrp,xrp,Binance-Peg XRP,,unmatched
+tezos,xtz,Tezos,tezos,slug
+jupiter-staked-sol,jupsol,Jupiter Staked SOL,,unmatched
+stable-2,stable,​​Stable,,unmatched
+gho,gho,GHO,gho,slug
+a7a5,a7a5,A7A5,,unmatched
+true-usd,tusd,TrueUSD,,unmatched
+story-2,ip,Story,story-protocol,ticker
+pudgy-penguins,pengu,Pudgy Penguins,pudgy-penguins,slug
+tbtc,tbtc,tBTC,tbtc,slug
+fasttoken,ftn,Fasttoken,fasttoken,slug
+arbitrum-bridged-weth-arbitrum-one,weth,Arbitrum Bridged WETH (Arbitrum One),,unmatched
+chiliz,chz,Chiliz,chiliz,slug
+optimism,op,Optimism,o-optimism,ticker
+first-digital-usd,fdusd,First Digital USD,first-digital-usd,slug
+c8ntinuum,ctm,c8ntinuum,,unmatched
+lighter,lit,Lighter,lighter,slug
+euro-coin,eurc,EURC,euro-coin,slug
+curve-dao-token,crv,Curve DAO,,unmatched
+virtual-protocol,virtual,Virtuals Protocol,virtual-protocol,slug
+fetch-ai,fet,Artificial Superintelligence Alliance,artificial-superintelligence-alliance,ticker
+usdb,usdb,USDB,usdb,slug
+resolv-usr,usr,Resolv USR,,unmatched
+resolv-wstusr,wstusr,Resolv wstUSR,,unmatched
+gteth,gteth,GTETH,,unmatched
+doublezero,2z,DoubleZero,sol-doublezero,ticker
+lorenzo-wrapped-bitcoin,enzobtc,Lorenzo Wrapped Bitcoin,,unmatched
+kinesis-gold,kau,Kinesis Gold,,unmatched
+steakhouse-usdc-morpho-vault,steakusdc,Steakhouse USDC Morpho Vault,,unmatched
+layerzero,zro,LayerZero,layerzero,slug
+just,jst,JUST,just,slug
+injective-protocol,inj,Injective,injective-protocol,slug
+aerodrome-finance,aero,Aerodrome Finance,aerodrome-finance,slug
+ether-fi-liquid-eth,liquideth,Ether.Fi Liquid ETH,,unmatched
+sbtc-2,sbtc,sBTC,,unmatched
+sun-token,sun,Sun Token,sun-token,slug
+kaia,kaia,Kaia,kaia,slug
+syrup,syrup,Maple Finance,maple-finance,ticker
+msol,msol,Marinade Staked SOL,,unmatched
+lido-dao,ldo,Lido DAO,lido-dao,slug
+ether-fi,ethfi,Ether.fi,ether-fi,slug
+apenft,nft,AINFT,apenft,slug
+bittorrent,btt,BitTorrent,bittorrent,slug
+floki,floki,FLOKI,,unmatched
+savings-usdd,susdd,Savings USDD,,unmatched
+coinbase-wrapped-staked-eth,cbeth,Coinbase Wrapped Staked ETH,coinbase-wrapped-staked-eth,slug
+celestia,tia,Celestia,celestia,slug
+decred,dcr,Decred,decred,slug
+the-graph,grt,The Graph,the-graph,slug
+kinesis-silver,kag,Kinesis Silver,,unmatched
+staked-aave,stkaave,Staked Aave,,unmatched
+iota,iota,IOTA,iota,slug
+stader-ethx,ethx,Stader ETHx,stader-ethx,slug
+bitcoin-cash-sv,bsv,Bitcoin SV,bitcoin-sv,ticker
+gnosis,gno,Gnosis,gnosis-gno,ticker
+ether-fi-staked-eth,eeth,ether.fi Staked ETH,ether-fi,ticker
+crvusd,crvusd,crvUSD,crvusd,slug
+usx,usx,USX,,unmatched
+starknet,strk,Starknet,starknet-token,ticker+name
+jasmycoin,jasmy,JasmyCoin,jasmy,ticker
+bitcoin-avalanche-bridged-btc-b,btc.b,Avalanche Bridged BTC (Avalanche),bitcoin-bep2,ticker
+pyth-network,pyth,Pyth Network,pyth-network,slug
+telcoin,tel,Telcoin,telcoin,slug
+wrapped-apecoin,wape,Wrapped ApeCoin,wrapped-apecoin-ape,ticker

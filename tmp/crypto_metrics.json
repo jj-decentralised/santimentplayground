@@ -1,0 +1,228 @@
+{
+  "max_date": "2026-01-31",
+  "last30_start": "2026-01-02",
+  "last365_start": "2025-02-01",
+  "fees_30_total": 820807506.0,
+  "rev_30_total": 598472637.0,
+  "fees_365_total": 12281770091.0,
+  "rev_365_total": 9125159461.0,
+  "fees_top10_share": 0.9232006986544297,
+  "rev_top10_share": 0.9873610963436579,
+  "category_fees": {
+    "Base layer": 66064709.0,
+    "Stablecoin/RWA": 564210663.0,
+    "Other": 34225384.0,
+    "DEX": 47682020.0,
+    "Staking": 83938827.0,
+    "Lending": 24685903.0
+  },
+  "category_revenue": {
+    "Stablecoin/RWA": 515092948.0,
+    "Base layer": 32278811.0,
+    "Other": 33217635.0,
+    "DEX": 9067846.0,
+    "Staking": 7782574.0,
+    "Lending": 1032823.0
+  },
+  "pf_top15": [
+    {
+      "protocol": "Tether",
+      "entity_id": "tether",
+      "category": "Stablecoin/RWA",
+      "market_cap": 185186591580.0,
+      "fees_30": 492616932.0,
+      "annual_fees": 5911403184.0,
+      "pf": 31.32701083242506
+    },
+    {
+      "protocol": "Lido DAO",
+      "entity_id": "lido",
+      "category": "Staking",
+      "market_cap": 353216341.0,
+      "fees_30": 62426086.0,
+      "annual_fees": 749113032.0,
+      "pf": 0.4715127436202445
+    },
+    {
+      "protocol": "Sky",
+      "entity_id": "sky-lending",
+      "category": "Stablecoin/RWA",
+      "market_cap": 1439243046.0,
+      "fees_30": 33803092.0,
+      "annual_fees": 405637104.0,
+      "pf": 3.5481050224636257
+    },
+    {
+      "protocol": "Uniswap",
+      "entity_id": "uniswap-v3",
+      "category": "DEX",
+      "market_cap": 2476697962.0,
+      "fees_30": 32821129.0,
+      "annual_fees": 393853548.0,
+      "pf": 6.288372859852973
+    },
+    {
+      "protocol": "Pump.fun",
+      "entity_id": "pump.fun",
+      "category": "Other",
+      "market_cap": 1481592043.0,
+      "fees_30": 31061224.0,
+      "annual_fees": 372734688.0,
+      "pf": 3.9749239625371278
+    },
+    {
+      "protocol": "Solana",
+      "entity_id": "solana",
+      "category": "Base layer",
+      "market_cap": 59226186952.0,
+      "fees_30": 29435139.0,
+      "annual_fees": 353221668.0,
+      "pf": 167.6742745917841
+    },
+    {
+      "protocol": "TRON",
+      "entity_id": "tron",
+      "category": "Base layer",
+      "market_cap": 26846549825.0,
+      "fees_30": 28406028.0,
+      "annual_fees": 340872336.0,
+      "pf": 78.75837077315656
+    },
+    {
+      "protocol": "Ethena",
+      "entity_id": "ethena-usde",
+      "category": "Stablecoin/RWA",
+      "market_cap": 1110076484.0,
+      "fees_30": 23236921.0,
+      "annual_fees": 278843052.0,
+      "pf": 3.9810082268071
+    },
+    {
+      "protocol": "Morpho",
+      "entity_id": "morpho-v1",
+      "category": "Lending",
+      "market_cap": 703816913.0,
+      "fees_30": 15241188.0,
+      "annual_fees": 182894256.0,
+      "pf": 3.8482176990839996
+    },
+    {
+      "protocol": "Maple Finance",
+      "entity_id": "maple",
+      "category": "Lending",
+      "market_cap": 358636638.0,
+      "fees_30": 8722324.0,
+      "annual_fees": 104667888.0,
+      "pf": 3.426424712037755
+    },
+    {
+      "protocol": "DoubleZero",
+      "entity_id": "doublezero-staked-sol",
+      "category": "Staking",
+      "market_cap": 388516692.0,
+      "fees_30": 8198407.0,
+      "annual_fees": 98380884.0,
+      "pf": 3.9491075522354526
+    },
+    {
+      "protocol": "Binance Staked SOL",
+      "entity_id": "binance-staked-sol",
+      "category": "Staking",
+      "market_cap": 1066651136.0,
+      "fees_30": 6999719.0,
+      "annual_fees": 83996628.0,
+      "pf": 12.698737573132103
+    },
+    {
+      "protocol": "Bitcoin",
+      "entity_id": "bitcoin",
+      "category": "Base layer",
+      "market_cap": 1572632408872.0,
+      "fees_30": 6755344.0,
+      "annual_fees": 81064128.0,
+      "pf": 19399.85598650984
+    },
+    {
+      "protocol": "Aerodrome Finance",
+      "entity_id": "aerodrome-slipstream",
+      "category": "DEX",
+      "market_cap": 364927468.0,
+      "fees_30": 6009799.0,
+      "annual_fees": 72117588.0,
+      "pf": 5.060172949766429
+    },
+    {
+      "protocol": "Curve DAO",
+      "entity_id": "curve-dex",
+      "category": "DEX",
+      "market_cap": 423737498.0,
+      "fees_30": 6003589.0,
+      "annual_fees": 72043068.0,
+      "pf": 5.881724776074223
+    }
+  ],
+  "median_pf_top15": 5.060172949766429,
+  "agg_pf": 196.80883490107445,
+  "monthly_series": [
+    {
+      "month": "2025-02",
+      "fees": 1037922619.0,
+      "revenue": 714195360.0
+    },
+    {
+      "month": "2025-03",
+      "fees": 929719069.0,
+      "revenue": 701934437.0
+    },
+    {
+      "month": "2025-04",
+      "fees": 897656674.0,
+      "revenue": 694830150.0
+    },
+    {
+      "month": "2025-05",
+      "fees": 1009180939.0,
+      "revenue": 753224968.0
+    },
+    {
+      "month": "2025-06",
+      "fees": 947150333.0,
+      "revenue": 743159491.0
+    },
+    {
+      "month": "2025-07",
+      "fees": 1052411048.0,
+      "revenue": 781382541.0
+    },
+    {
+      "month": "2025-08",
+      "fees": 1166425718.0,
+      "revenue": 842796841.0
+    },
+    {
+      "month": "2025-09",
+      "fees": 1123735754.0,
+      "revenue": 812986520.0
+    },
+    {
+      "month": "2025-10",
+      "fees": 1190307635.0,
+      "revenue": 857972300.0
+    },
+    {
+      "month": "2025-11",
+      "fees": 1067069162.0,
+      "revenue": 810475288.0
+    },
+    {
+      "month": "2025-12",
+      "fees": 1009321693.0,
+      "revenue": 794786616.0
+    },
+    {
+      "month": "2026-01",
+      "fees": 850869447.0,
+      "revenue": 617414949.0
+    }
+  ]
+}
