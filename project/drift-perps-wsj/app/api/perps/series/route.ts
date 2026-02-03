@@ -79,14 +79,45 @@ const toDateKeyMs = (ms: number) => {
   return dt.toISOString().slice(0, 10);
 };
 
+const toDateKeyAny = (ts: unknown) => {
+  if (typeof ts === "number") {
+    return toDateKey(ts);
+  }
+  if (typeof ts === "string") {
+    const trimmed = ts.trim();
+    if (!trimmed) return null;
+    if (/^\d+(\.\d+)?$/.test(trimmed)) {
+      const numeric = Number(trimmed);
+      if (!Number.isFinite(numeric)) return null;
+      return toDateKey(numeric);
+    }
+    const parsed = Date.parse(trimmed);
+    if (!Number.isFinite(parsed)) return null;
+    return new Date(parsed).toISOString().slice(0, 10);
+  }
+  return null;
+};
+
+const toNumber = (value: any) => {
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? value : null;
+  }
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    const parsed = Number(trimmed);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
+};
+
 const normalizePairSeries = (pairs: any[]) => {
   const out: Record<string, number> = {};
   for (const entry of pairs || []) {
     if (!Array.isArray(entry) || entry.length < 2) continue;
-    const ts = entry[0];
-    const value = entry[1];
-    if (typeof ts !== "number" || typeof value !== "number") continue;
-    const dateKey = toDateKey(ts);
+    const dateKey = toDateKeyAny(entry[0]);
+    const value = toNumber(entry[1]);
+    if (!dateKey || typeof value !== "number") continue;
     if (new Date(dateKey) < START_DATE) continue;
     out[dateKey] = value;
   }
@@ -98,14 +129,20 @@ const normalizeDailyVolume = (items: any[]) => {
   for (const item of items || []) {
     if (!item || typeof item !== "object") continue;
     const ts = item.date ?? item.timestamp ?? item.time;
-    if (typeof ts !== "number") continue;
-    const dateKey = toDateKey(ts);
+    const dateKey = toDateKeyAny(ts);
+    if (!dateKey) continue;
     if (new Date(dateKey) < START_DATE) continue;
     if (!out[dateKey]) out[dateKey] = {};
-    if (typeof item.volume === "number") out[dateKey].volume = item.volume;
-    if (typeof item.openInterest === "number") out[dateKey].openInterest = item.openInterest;
-    if (typeof item.openInterestUsd === "number") out[dateKey].openInterest = item.openInterestUsd;
-    if (typeof item.open_interest === "number") out[dateKey].openInterest = item.open_interest;
+    const volume = toNumber(item.volume);
+    const openInterest =
+      toNumber(item.openInterestUsd) ??
+      toNumber(item.open_interest_usd) ??
+      toNumber(item.openInterestUSD) ??
+      toNumber(item.openInterest) ??
+      toNumber(item.open_interest) ??
+      toNumber(item.oi);
+    if (typeof volume === "number") out[dateKey].volume = volume;
+    if (typeof openInterest === "number") out[dateKey].openInterest = openInterest;
   }
   return out;
 };
@@ -117,8 +154,7 @@ const extractOpenInterestSeries = (payload: any) => {
     Array.isArray(value) &&
     value.length > 0 &&
     Array.isArray(value[0]) &&
-    typeof value[0][0] === "number" &&
-    typeof value[0][1] === "number";
+    value[0].length >= 2;
 
   const parsePairs = (pairs: any[]) => normalizePairSeries(pairs);
 
@@ -127,17 +163,16 @@ const extractOpenInterestSeries = (payload: any) => {
     for (const item of items || []) {
       if (!item || typeof item !== "object") continue;
       const ts = item.date ?? item.timestamp ?? item.time;
-      if (typeof ts !== "number") continue;
+      const dateKey = toDateKeyAny(ts);
+      if (!dateKey) continue;
       const val =
-        typeof item.openInterest === "number"
-          ? item.openInterest
-          : typeof item.openInterestUsd === "number"
-          ? item.openInterestUsd
-          : typeof item.open_interest === "number"
-          ? item.open_interest
-          : null;
-      if (val === null) continue;
-      const dateKey = toDateKey(ts);
+        toNumber(item.openInterestUsd) ??
+        toNumber(item.open_interest_usd) ??
+        toNumber(item.openInterestUSD) ??
+        toNumber(item.openInterest) ??
+        toNumber(item.open_interest) ??
+        toNumber(item.oi);
+      if (typeof val !== "number") continue;
       if (new Date(dateKey) < START_DATE) continue;
       out[dateKey] = val;
     }
@@ -150,16 +185,19 @@ const extractOpenInterestSeries = (payload: any) => {
       if (node.length && typeof node[0] === "object" && !Array.isArray(node[0])) {
         const parsed = parseObjects(node);
         if (Object.keys(parsed).length) candidates.push(parsed);
-      } else if (isPairSeries(node) && keyHint && keyHint.toLowerCase().includes("open")) {
-        const parsed = parsePairs(node);
-        if (Object.keys(parsed).length) candidates.push(parsed);
+      } else if (isPairSeries(node) && keyHint) {
+        const lower = keyHint.toLowerCase();
+        if (lower.includes("open") || lower.includes("oi")) {
+          const parsed = parsePairs(node);
+          if (Object.keys(parsed).length) candidates.push(parsed);
+        }
       }
       return;
     }
     if (typeof node === "object") {
       for (const [key, value] of Object.entries(node)) {
         const lower = key.toLowerCase();
-        if (lower.includes("openinterest") || lower.includes("open_interest")) {
+        if (lower.includes("openinterest") || lower.includes("open_interest") || lower === "oi") {
           if (Array.isArray(value)) {
             if (isPairSeries(value)) {
               const parsed = parsePairs(value);
@@ -201,7 +239,31 @@ const normalizeDerivatives = (payload: any) => {
     });
   }
 
+  const topOpenInterest =
+    toNumber(payload?.openInterestUsd) ??
+    toNumber(payload?.open_interest_usd) ??
+    toNumber(payload?.openInterestUSD) ??
+    toNumber(payload?.openInterest) ??
+    toNumber(payload?.open_interest) ??
+    toNumber(payload?.oi);
+  if (typeof topOpenInterest === "number") {
+    const latestDate = Object.keys(out).sort().slice(-1)[0];
+    if (latestDate) {
+      if (!out[latestDate]) out[latestDate] = {};
+      if (typeof out[latestDate].openInterest !== "number") {
+        out[latestDate].openInterest = topOpenInterest;
+      }
+    }
+  }
+
   return out;
+};
+
+const normalizeOpenInterestPayload = (payload: any) => {
+  const extracted = extractOpenInterestSeries(payload);
+  if (Object.keys(extracted).length) return extracted;
+  if (Array.isArray(payload?.totalDataChart)) return normalizePairSeries(payload.totalDataChart);
+  return {} as Record<string, number>;
 };
 
 const normalizeBreakdownSeries = (
@@ -214,14 +276,14 @@ const normalizeBreakdownSeries = (
     if (!Array.isArray(entry) || entry.length < 2) continue;
     const ts = entry[0];
     const values = entry[1];
-    if (typeof ts !== "number" || !values || typeof values !== "object") continue;
-    const dateKey = toDateKey(ts);
+    const dateKey = toDateKeyAny(ts);
+    if (!dateKey || !values || typeof values !== "object") continue;
     if (new Date(dateKey) < START_DATE) continue;
     for (const [name, raw] of Object.entries(values)) {
       const slug = slugByName.get(name) || slugByName.get(String(name).toLowerCase());
       if (!slug) continue;
-      const value = typeof raw === "number" ? raw : Number(raw);
-      if (!Number.isFinite(value)) continue;
+      const value = toNumber(raw);
+      if (typeof value !== "number") continue;
       out[slug] = out[slug] || {};
       out[slug][dateKey] = value;
     }
@@ -233,7 +295,8 @@ const pickNumber = (obj: any, keys: string[]) => {
   if (!obj || typeof obj !== "object") return null;
   for (const key of keys) {
     const value = obj[key as keyof typeof obj];
-    if (typeof value === "number" && Number.isFinite(value)) return value;
+    const parsed = toNumber(value);
+    if (typeof parsed === "number") return parsed;
   }
   return null;
 };
@@ -250,7 +313,6 @@ const extractBreakdownSeries = (
     value.length > 0 &&
     Array.isArray(value[0]) &&
     value[0].length >= 2 &&
-    typeof value[0][0] === "number" &&
     value[0][1] &&
     typeof value[0][1] === "object";
 
@@ -294,7 +356,7 @@ const normalizeMarketCaps = (pairs: any[]) => {
   for (const entry of pairs || []) {
     if (!Array.isArray(entry) || entry.length < 2) continue;
     const ts = entry[0];
-    const value = entry[1];
+    const value = toNumber(entry[1]);
     if (typeof ts !== "number" || typeof value !== "number") continue;
     const dateKey = toDateKeyMs(ts);
     if (new Date(dateKey) < START_DATE) continue;
@@ -637,6 +699,24 @@ export async function GET(request: Request) {
         if (fallbackDate) {
           if (!volumeSeries[fallbackDate]) volumeSeries[fallbackDate] = {};
           volumeSeries[fallbackDate].openInterest = protocol.openInterest;
+        }
+      }
+
+      if (!Object.values(volumeSeries).some((entry) => typeof entry.openInterest === "number")) {
+        try {
+          const oiPayload = await defillamaFetch(
+            `/api/summary/derivatives/${encodeURIComponent(protocol.slug)}`,
+            { dataType: "openInterest" }
+          );
+          const oiSeries = normalizeOpenInterestPayload(oiPayload);
+          if (Object.keys(oiSeries).length) {
+            Object.entries(oiSeries).forEach(([date, value]) => {
+              if (!volumeSeries[date]) volumeSeries[date] = {};
+              volumeSeries[date].openInterest = value;
+            });
+          }
+        } catch (error) {
+          console.warn(`Open interest fetch failed for ${protocol.slug}:`, error);
         }
       }
 
