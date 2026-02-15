@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASCII Drift Thesis Dashboard</title>
+    <style>
+      :root {
+        --bg: #05070c;
+        --panel: #0b101a;
+        --panel-soft: #101a2d;
+        --text: #e7ecf6;
+        --muted: #95a6be;
+        --line: #273450;
+        --accent: #63e0c8;
+        --warn: #f4b183;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        background: radial-gradient(1200px 700px at 75% -10%, #14213f 0%, #05070c 60%);
+        color: var(--text);
+        font-family: "Courier New", Menlo, Monaco, Consolas, monospace;
+        padding: 1.1rem;
+      }
+
+      .terminal {
+        width: min(1100px, 100%);
+        margin: 0 auto;
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--panel) 84%, #000 16%);
+        padding: 0.9rem 1rem;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      h1 {
+        font-size: 1.2rem;
+      }
+
+      h2 {
+        font-size: 0.98rem;
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .updated {
+        white-space: nowrap;
+        font-size: 0.84rem;
+        opacity: 0.8;
+      }
+
+      .controls {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        align-items: center;
+      }
+
+      .button-grid {
+        display: inline-flex;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+
+      .button-grid button,
+      .slider-wrap input[type="range"] {
+        font: inherit;
+      }
+
+      .btn {
+        border: 1px solid var(--line);
+        background: var(--panel-soft);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 0.35rem 0.72rem;
+        cursor: pointer;
+      }
+
+      .btn:hover,
+      .btn:focus-visible {
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      .btn[aria-pressed="true"] {
+        background: #10233f;
+        color: #fff;
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px #4fc1ab;
+      }
+
+      .slider-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+      }
+
+      .slider-wrap input[type="range"] {
+        flex: 1;
+        min-width: 180px;
+      }
+
+      .pill {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.2rem 0.55rem;
+        background: #0b1729;
+        color: #d9e5ff;
+        min-width: 95px;
+        text-align: center;
+      }
+
+      .story-grid {
+        display: grid;
+        gap: 0.8rem;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      }
+
+      article h2 {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+      }
+
+      .badge {
+        font-size: 0.7rem;
+        border: 1px dashed var(--line);
+        border-radius: 999px;
+        color: #b6d8ff;
+        padding: 0.15rem 0.4rem;
+      }
+
+      ul {
+        margin: 0.4rem 0 0;
+        padding-left: 1rem;
+        line-height: 1.35;
+      }
+
+      li {
+        margin-bottom: 0.4rem;
+      }
+
+      .note {
+        border-left: 2px solid var(--warn);
+        padding-left: 0.6rem;
+        margin-top: 0.5rem;
+        font-size: 0.84rem;
+        color: #f5dbc2;
+      }
+
+      .visuals {
+        display: grid;
+        gap: 0.7rem;
+      }
+
+      pre {
+        margin: 0;
+        background: #02050c;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0.8rem;
+        white-space: pre;
+        overflow-x: auto;
+        color: #e7f1ff;
+        font-size: 0.84rem;
+        line-height: 1.15;
+      }
+
+      .split-view {
+        display: grid;
+        gap: 0.65rem;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .status {
+        border: 1px dashed #2e4568;
+        padding: 0.45rem 0.65rem;
+        color: #d7ecff;
+        font-size: 0.86rem;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 900px) {
+        .split-view {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 1.08rem;
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 0.5rem;
+        }
+
+        .panel {
+          padding: 0.7rem;
+        }
+
+        pre {
+          font-size: 0.76rem;
+          overflow-x: scroll;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="terminal">
+      <section class="panel">
+        <header>
+          <div>
+            <h1>ASCII Drift Thesis Dashboard</h1>
+            <div class="muted">Terminal-style investment brief transformed into interactive ASCII visuals.</div>
+          </div>
+          <div class="updated" aria-label="source date">Last updated in source: Feb 14 2026</div>
+        </header>
+      </section>
+
+      <section class="panel controls" aria-label="Controls">
+        <div class="row">
+          <strong>Chart Mode</strong>
+          <div class="button-grid" role="tablist" aria-label="Chart mode">
+            <button class="btn" type="button" data-mode="overview" aria-pressed="true">Overview</button>
+            <button class="btn" type="button" data-mode="valuation" aria-pressed="false">Valuation</button>
+            <button class="btn" type="button" data-mode="adoption" aria-pressed="false">Adoption</button>
+            <button class="btn" type="button" data-mode="risk" aria-pressed="false">Risk</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <strong>Scenario: Drift adoption capture</strong>
+          <div class="slider-wrap" style="flex: 1">
+            <input
+              id="adoptionInput"
+              type="range"
+              min="0"
+              max="10"
+              step="0.25"
+              value="2"
+              aria-label="Drift adoption capture percent in scenario"
+            />
+            <span id="adoptionPill" class="pill" aria-live="polite">2%</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <strong>Scenario: protocol fee take-rate</strong>
+          <div class="button-grid" role="group" aria-label="Fee assumption">
+            <button class="btn" type="button" data-bps="2.2" aria-pressed="true">2.2 bps</button>
+            <button class="btn" type="button" data-bps="2.8" aria-pressed="false">2.8 bps</button>
+            <button class="btn" type="button" data-bps="3.0" aria-pressed="false">3.0 bps</button>
+          </div>
+        </div>
+
+        <div id="statusLine" class="status" role="status" aria-live="polite">
+          Dashboard ready. Mode: Overview.
+        </div>
+      </section>
+
+      <section class="story-grid" id="storyRoot" aria-label="Thesis sections"></section>
+
+      <section class="panel">
+        <h2>Interactive ASCII view <span class="badge">as-in-document</span></h2>
+        <div class="visuals">
+          <pre id="chartView" aria-label="ASCII chart output"></pre>
+          <div class="split-view">
+            <pre id="sparkView" aria-label="ASCII sparkline output"></pre>
+            <pre id="tableView" aria-label="ASCII table output"></pre>
+          </div>
+          <div class="note" id="noteView"></div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const STORY_SECTIONS = [
+        {
+          id: "tldr",
+          title: "TL;DR",
+          bullets: [
+            "Decentralised.co is adding exposure to Drift; Drift is treated as the long-form perpetual exchange bet on Solana.",
+            "Solana has tailwinds from stablecoin growth (from $1.5B in Q4 2023 to $15B in Q4 2025) and likely future RWA demand.",
+            "Documented claim: Drift carries a PF around 5.2 versus Hyperliquid around 29, with ~⅓ of Solana perp TVL."
+          ],
+          rawText: "If Solana becomes the default venue for internet-native trading and risk management, perpetuals need a durable venue. Drift is positioned as that venue in the thesis framing."
+        },
+        {
+          id: "perps",
+          title: "Why Perps Matter",
+          bullets: [
+            "Perpetual exchanges represent high-velocity capital allocation versus long-duration spot holding habits.",
+            "Decentralized perpetual volume share is framed as moving from ~2.6% to ~75% (2021 -> now).",
+            "Documented claim: perps moved near $14T in aggregate and around $1T in Jan 2026 alone."
+          ],
+          rawText: "The core narrative is that perps are where leverage, hedging, and trading behavior concentrate. This is why the memo emphasizes exchange infrastructure and not only token issuance narratives."
+        },
+        {
+          id: "solana-lags",
+          title: "Why Solana Lags / Why Drift",
+          bullets: [
+            "Historical friction: Mango exploit, FTX collapse, and market-maker concentration reduced early growth in perps.",
+            "Hyperliquid claimed ~30% of decentralised perp volume while Solana is framed around ~4.7% by share.",
+            "Drift is presented as focused infrastructure + earlier market experience versus broader aggregator ambitions."
+          ],
+          rawText: "The view argues Solana user momentum exists but needs cleaner perpetual market structure. Drift is positioned as a specialist beneficiary as capital and tradable instruments broaden."
+        },
+        {
+          id: "valuation",
+          title: "Revenue vs Valuation",
+          bullets: [
+            "Documented numbers: 2025 revenue moved from ~$14M to ~$41M (+187% claimed in text).",
+            "Q4 fees rose from $1.2M to $11.79M, with average daily volume up from $126M to $268M.",
+            "Projection logic includes 2.2bps fee assumptions and scenarios scaling off this operational base."
+          ],
+          rawText: "The valuation section in the source contrasts fee-generating power against low headline multiple claims and includes downside/upside re-rating scenarios."
+        },
+        {
+          id: "solana-2026",
+          title: "Why Solana 2026 and Risk",
+          bullets: [
+            "RWA expansion on Solana is framed as a key demand-side catalyst: RWA value from ~$10M to over $1.6B in two years.",
+            "xStock-like growth and issuer onboarding are highlighted as reasons to expect deeper institutional participation.",
+            "Risk block: settlement/frequency assumptions, take-rate pressure, and competitive migration to adjacent protocols."
+          ],
+          rawText: "The thesis breaks if execution slows or market structure shifts away from Drift’s thesis channels. The dashboard renders those downside vectors separately in Risk mode."
+        }
+      ];
+
+      const CHART_SERIES = {
+        overview: {
+          title: "Overview: Market structure comparison",
+          bars: [
+            { label: "Perp share 2021", value: 2.6, unit: "%" },
+            { label: "Perp share 2026", value: 75, unit: "%" },
+            { label: "Spot volume share", value: 9.4, unit: "B" },
+            { label: "Perp volume share", value: 26.9, unit: "B" },
+            { label: "Solana perp share in DEX vol", value: 4.7, unit: "%" }
+          ],
+          spark: [14, 20, 16, 18, 23, 26, 25, 29, 32, 41],
+          tableRows: [
+            ["Claim", "Current framing", "Document anchor"],
+            ["Perp share (decentralised volume)", "2.6% → 75%", "2.6% to ~75% since 2021"],
+            ["Volume ratio", "2.9x", "26.9B vs 9.4B"],
+            ["Solana vs Hyperliquid perp share", "~4.7% vs 30%", "Hyperliquid ~30%, Solana ~4.7%"]
+          ]
+        },
+        valuation: {
+          title: "Valuation lens: fee and multiple scenarios",
+          bars: [
+            { label: "Current FDV (doc)", value: 95, unit: "M" },
+            { label: "Documented PF", value: 5.2, unit: "x" },
+            { label: "Q4 annualized fees", value: 47.16, unit: "M" },
+            { label: "Q4 annualized fees (restate)", value: 30.75, unit: "M" },
+            { label: "Potential 2.2bps on 25B", value: 55, unit: "M" }
+          ],
+          spark: [1.2, 5.98, 11.79, 24, 30.75, 40, 47.16],
+          tableRows: [
+            ["Metric", "Base", "Dynamic"],
+            ["Assumed monthly volume (base→target)", "2.1B -> 25B", "Adoption slider + 2.2/2.8/3.0 bps"],
+            ["Implied annual fee", "5.5M+ (low) → 65.5M (high)", "Projected from slider and bps"],
+            ["Example multiple outcomes", "2x, 5x, 10x, 20x", "Use projected annual fee"]
+          ]
+        },
+        adoption: {
+          title: "Adoption path and user migration framing",
+          bars: [
+            { label: "Solana to Drift (0%)", value: 0, unit: "%" },
+            { label: "Docs baseline (2%)", value: 2, unit: "%" },
+            { label: "Mid scenario (5%)", value: 5, unit: "%" },
+            { label: "Upper scenario (10%)", value: 10, unit: "%" }
+          ],
+          spark: [2, 2.2, 2.8, 3.0, 3.4, 4.1, 5.2, 6.3],
+          tableRows: [
+            ["Slider use", "0% -> 10%", "Directly scales Drift adoption path"],
+            ["Fee controls", "2.2 / 2.8 / 3.0 bps", "Toggles fees for all projections"],
+            ["Interpretation", "2% is document baseline", "In-line with one stated 2% parity framing"]
+          ]
+        },
+        risk: {
+          title: "Risk vector intensity",
+          bars: [
+            { label: "Valuation/data mismatch", value: 8, unit: "/10" },
+            { label: "Take-rate compression", value: 7, unit: "/10" },
+            { label: "Competition (in-protocol)", value: 6, unit: "/10" },
+            { label: "Settlement / market quality", value: 7, unit: "/10" },
+            { label: "Execution timing", value: 5, unit: "/10" }
+          ],
+          spark: [4, 6, 7, 8, 6, 7, 8, 9],
+          tableRows: [
+            ["Risk", "Magnitude", "Trigger", "Mitigation lens"],
+            ["Valuation/data", "High", "Inconsistencies", "Use conservative base assumptions"],
+            ["Take-rate", "High", "Lower alternative pricing", "Sensitivity across 2.2-3.0 bps"],
+            ["Composability risk", "Mid", "Competition for users", "Adoption capture path in scenarios"]
+          ]
+        }
+      };
+
+      const state = {
+        mode: "overview",
+        adoptionPct: 2,
+        feeBps: 2.2
+      };
+
+      const modeButtons = [...document.querySelectorAll('[data-mode]')];
+      const bpsButtons = [...document.querySelectorAll('[data-bps]')];
+      const adoptionInput = document.getElementById("adoptionInput");
+      const adoptionPill = document.getElementById("adoptionPill");
+      const statusLine = document.getElementById("statusLine");
+      const storyRoot = document.getElementById("storyRoot");
+      const chartEl = document.getElementById("chartView");
+      const sparkEl = document.getElementById("sparkView");
+      const tableEl = document.getElementById("tableView");
+      const noteEl = document.getElementById("noteView");
+
+      function fmtFixed(value, unit = "") {
+        if (typeof value !== "number" || Number.isNaN(value)) return "N/A";
+        if (Math.abs(value) >= 1000) return `${Math.round(value).toLocaleString()} ${unit}`.trim();
+        if (unit === "B") return `${value.toFixed(2)}B`;
+        if (unit === "M") return `${value.toFixed(2)}M`;
+        if (unit === "%") return `${value.toFixed(2)}%`;
+        if (unit === "x") return `${value.toFixed(2)}x`;
+        return `${value.toFixed(value % 1 ? 2 : 0)}${unit ? " " + unit : ""}`.trim();
+      }
+
+      function pad(value, width, alignRight = false) {
+        const text = String(value);
+        if (text.length >= width) return text.slice(0, width);
+        const padLen = width - text.length;
+        const padText = " ".repeat(padLen);
+        return alignRight ? padText + text : text + padText;
+      }
+
+      function renderAsciiBarChart(series, config = {}) {
+        const width = config.width ?? 64;
+        const labelWidth = Math.max(...series.map((item) => item.label.length), 10);
+        const marker = config.marker;
+        const maxValue = Math.max(...series.map((item) => Math.abs(item.value)), 1);
+        const barWidth = Math.max(14, width - labelWidth - 20);
+        const levels = [];
+        const lines = [pad("Dimension", labelWidth) + " | " + "value".padStart(10, " ")];
+
+        for (const item of series) {
+          const ratio = Math.abs(item.value) / maxValue;
+          const filled = Math.max(1, Math.round(ratio * barWidth));
+          const empty = barWidth - filled;
+          const bar = "#".repeat(filled) + "-".repeat(Math.max(0, empty));
+          const markerText = marker && item.label === marker ? " *" : "  ";
+          lines.push(
+            `${pad(item.label, labelWidth, false)} ${markerText}|${pad(bar, barWidth + 2, false)} ${pad(fmtFixed(item.value, item.unit ?? ""), 12, true)}`
+          );
+        }
+
+        return `${config.title || "ASCII BAR CHART"}\n${"-".repeat(width)}\n${lines.join("\n")}\n${"-".repeat(width)}`;
+      }
+
+      function renderAsciiSpark(series, config = {}) {
+        const chars = " .:-=+*#";
+        const width = config.width ?? 68;
+        if (!series.length) return "";
+        const min = Math.min(...series);
+        const max = Math.max(...series);
+        const range = max - min || 1;
+        const scaled = series.map((value) => Math.round(((value - min) / range) * (chars.length - 1)));
+        const bars = scaled
+          .map((idx) => chars[idx % chars.length])
+          .join("");
+        const repeated = bars.length > width ? bars.slice(0, width) : bars.padEnd(width, " ");
+        const label = `Spark (${config.title || "series"})  min:${fmtFixed(min, "")}  max:${fmtFixed(max, "")}`;
+        return `${label}\n${repeated}`;
+      }
+
+      function renderAsciiTable(spec) {
+        const rows = spec.rows ?? [];
+        if (!rows.length) return "";
+        const colCount = Math.max(...rows.map((row) => row.length));
+        const widths = Array.from({ length: colCount }, () => 0);
+        for (const row of rows) {
+          row.forEach((value, index) => {
+            const str = String(value ?? "");
+            widths[index] = Math.max(widths[index], str.length);
+          });
+        }
+        const border = "+" + widths.map((w) => "-".repeat(w + 2)).join("+") + "+";
+        const lines = [border];
+        rows.forEach((row, rIndex) => {
+          const aligned = row.map((value, index) => {
+            const isNumeric = typeof value === "number" || (typeof value === "string" && /^-?\d/.test(value));
+            return ` ${pad(String(value ?? ""), widths[index], isNumeric)}`;
+          });
+          lines.push(`|${aligned.join(" | ")} |`);
+          if (rIndex === 0) {
+            lines.push(border);
+          }
+        });
+        lines.push(border);
+        return `${spec.title || "ASCII TABLE"}\n${lines.join("\n")}`;
+      }
+
+      function computeAdoptionProjection() {
+        const baseMonthlyVol = 2.08; // B USD/month: drift scale point represented in source as lower bound
+        const targetMonthlyVol = 25; // B USD/month: doc framed upside volume case
+        const adoptionFactor = state.adoptionPct / 10;
+        const projectedMonthlyVol = baseMonthlyVol + (targetMonthlyVol - baseMonthlyVol) * adoptionFactor;
+        const annualizedFeeM = projectedMonthlyVol * 12 * (state.feeBps / 10000) * 1000; // millions
+        return {
+          baseMonthlyVol,
+          targetMonthlyVol,
+          projectedMonthlyVol,
+          annualizedFeeM
+        };
+      }
+
+      function updateStatus() {
+        const projection = computeAdoptionProjection();
+        statusLine.textContent = `Mode ${state.mode.toUpperCase()} | Adoption ${state.adoptionPct.toFixed(2)}% | Fee ${state.feeBps.toFixed(1)} bps |`
+          + ` projected monthly volume ${projection.projectedMonthlyVol.toFixed(2)}B`;
+      }
+
+      function renderMode(mode) {
+        const section = CHART_SERIES[mode];
+        if (!section) return;
+
+        const bars = renderAsciiBarChart(section.bars, {
+          width: 76,
+          title: section.title
+        });
+        const spark = renderAsciiSpark(section.spark, {
+          width: 86,
+          title: `${mode.toUpperCase()} trend`
+        });
+
+        const projection = computeAdoptionProjection();
+        const dynamicRows = [
+          ["Scenario", "Value"],
+          ["Mode", mode],
+          ["Adoption", `${state.adoptionPct.toFixed(2)}%`],
+          ["Fee assumption", `${state.feeBps.toFixed(1)} bps`],
+          ["Projected monthly fee model", `${projection.annualizedFeeM.toFixed(2)}M / year`],
+          ["2x baseline", `${(projection.annualizedFeeM * 2).toFixed(2)}M`],
+          ["5x baseline", `${(projection.annualizedFeeM * 5).toFixed(2)}M`],
+          ["10x baseline", `${(projection.annualizedFeeM * 10).toFixed(2)}M`],
+          ["20x upside", `${(projection.annualizedFeeM * 20).toFixed(2)}M`]
+        ];
+
+        const tableRows = section.tableRows.map((row) => row.slice());
+        tableRows.push(["", ""]); // spacing
+        tableRows.push(["Mode derived checks", ""]);
+        for (const row of dynamicRows) {
+          tableRows.push(row);
+        }
+
+        const table = renderAsciiTable({
+          title: "Scenario table",
+          rows: tableRows
+        });
+
+        chartEl.textContent = bars;
+        sparkEl.textContent = spark;
+        tableEl.textContent = table;
+
+        if (mode === "risk") {
+          noteEl.textContent = "Risk note: document-level discrepancies are preserved. Use conservative multiples for decision discipline.";
+        } else if (mode === "valuation") {
+          noteEl.textContent = "Valuation note: values are rendered from document claims and scenario toggles; this is a framing engine, not a quote-perfect recomputation.";
+        } else if (mode === "adoption") {
+          noteEl.textContent = "Adoption note: slider is explicitly scenario-based and does not imply actual migration forecasts.";
+        } else {
+          noteEl.textContent = "Overview note: market comparisons are anchored to the provided document and shown as readable ASCII proportions.";
+        }
+
+        updateStatus();
+      }
+
+      function updateStories() {
+        storyRoot.innerHTML = STORY_SECTIONS.map((section) => `
+          <article class="panel" id="${section.id}">
+            <h2><span>${section.title}</span><span class="badge">as-in-document</span></h2>
+            <ul>${section.bullets.map((line) => `<li>${line}</li>`).join("")}</ul>
+            <p class="muted">${section.rawText}</p>
+          </article>
+        `).join("");
+      }
+
+      function setMode(nextMode) {
+        state.mode = nextMode;
+        modeButtons.forEach((btn) => btn.setAttribute("aria-pressed", btn.dataset.mode === nextMode ? "true" : "false"));
+        renderMode(nextMode);
+      }
+
+      function setFee(nextFee) {
+        state.feeBps = nextFee;
+        bpsButtons.forEach((btn) => btn.setAttribute("aria-pressed", btn.dataset.bps === String(nextFee) ? "true" : "false"));
+        renderMode(state.mode);
+      }
+
+      modeButtons.forEach((button) => {
+        button.addEventListener("click", () => setMode(button.dataset.mode));
+      });
+
+      bpsButtons.forEach((button) => {
+        button.addEventListener("click", () => setFee(parseFloat(button.dataset.bps)));
+      });
+
+      adoptionInput.addEventListener("input", (event) => {
+        state.adoptionPct = Number(event.target.value);
+        adoptionPill.textContent = `${state.adoptionPct.toFixed(2)}%`;
+        renderMode(state.mode);
+      });
+
+      adoptionInput.addEventListener("change", () => {
+        renderMode(state.mode);
+      });
+
+      function initialize() {
+        updateStories();
+        renderMode("overview");
+      }
+
+      initialize();
+    </script>
+  </body>
+</html>

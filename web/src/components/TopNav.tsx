@@ -6,6 +6,7 @@ const links = [
   { to: "/valuation", label: "Valuation", end: false },
   { to: "/drivers", label: "Revenue Drivers", end: false },
   { to: "/tokens", label: "Token Signals", end: false },
+  { to: "/price-memory", label: "Price Memory", end: false },
 ];
 
 export default function TopNav() {

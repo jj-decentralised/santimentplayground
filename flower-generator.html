@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASCII Flower Generator</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #111111;
+        --muted: #6b6b6b;
+        --line: #e6e6e6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Courier New', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      }
+
+      .container {
+        width: min(820px, 92vw);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 1.2rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0.45rem 0 1rem;
+        color: var(--muted);
+      }
+
+      button {
+        border: 1px solid var(--ink);
+        background: #fff;
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 0.6rem 1rem;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #f6f6f6;
+      }
+
+      pre {
+        margin: 1rem 0 0;
+        white-space: pre;
+        overflow-x: auto;
+        border: 1px dashed var(--line);
+        padding: 0.9rem;
+        min-height: 260px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Random ASCII Flower Bouquet</h1>
+      <p>One click for a fresh hand-drawn bouquet.</p>
+      <button id="generate">Generate</button>
+      <pre id="art">Press Generate to grow a bouquet.</pre>
+    </main>
+
+    <script>
+      const artEl = document.getElementById('art');
+      const btn = document.getElementById('generate');
+
+      const petalsSet = ['*', '+', 'x', 'o', 'O', '@'];
+      const stemSet = ['|', '|', '|', '!'];
+      const leafSet = ['/', '\\', '(', ')'];
+
+      function randPick(list, rng) {
+        return list[Math.floor(rng() * list.length)];
+      }
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function random() {
+          a |= 0;
+          a = a + 0x6D2B79F5 | 0;
+          let t = Math.imul(a ^ a >>> 15, 1 | a);
+          t ^= t + Math.imul(t ^ t >>> 7, 61 | t);
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+      }
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function randomSeed() {
+        const now = Date.now();
+        try {
+          const noise = crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.random() * 4294967295;
+          return (now ^ noise) >>> 0;
+        } catch {
+          return (now ^ (Math.random() * 4294967295)) >>> 0;
+        }
+      }
+
+      function drawFlower(grid, originX, originY, cols = 64, rows = 26, rng = Math.random) {
+        const local = Array.from({ length: rows }, () => Array.from({ length: cols }, () => ' '));
+        const cx = Math.floor(cols / 2 + (rng() * 6 - 3));
+        const baseline = Math.floor(rows * 0.76);
+        const stemHeight = Math.floor(rows * (0.26 + rng() * 0.2));
+
+        const stemLeft = Math.max(2, cx - 4);
+        const stemRight = Math.min(cols - 3, cx + 4);
+
+        for (let y = baseline; y > baseline - stemHeight; y--) {
+          const drift = Math.floor(Math.sin((baseline - y) / 2) + rng() * 3 - 1.5);
+          const x = clamp(cx + drift, stemLeft, stemRight);
+          local[y][x] = randPick(stemSet, rng);
+          if (rng() > 0.55) {
+            local[y][clamp(x - 1 + Math.floor(rng() * 3), 0, cols - 1)] = randPick(stemSet, rng);
+          }
+        }
+
+        const bloomY = baseline - stemHeight - 1;
+        const petals = Math.floor(11 + rng() * 18);
+        const radius = 5 + Math.floor(rng() * 3);
+        const bloomChars = [
+          randPick(petalsSet, rng),
+          randPick(petalsSet, rng),
+          randPick(petalsSet, rng),
+        ];
+
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const dx = x - cx;
+            const dy = y - bloomY;
+            const d = Math.sqrt(dx * dx + dy * dy);
+            if (d > radius - 0.2 && d < radius + 0.8 && x > 1 && x < cols - 2 && y > 0) {
+              const idx = Math.floor((d - (radius - 0.2)) / 0.7) % bloomChars.length;
+              local[y][x] = bloomChars[idx];
+            }
+          }
+        }
+
+        for (let i = 0; i < petals; i++) {
+          const angle = (i / petals) * Math.PI * 2;
+          const spread = radius - 1 + rng() * 2;
+          const x = Math.round(cx + Math.cos(angle) * spread);
+          const y = Math.round(bloomY + Math.sin(angle) * spread * 0.7);
+          if (x > 0 && x < cols - 1 && y > 0 && y < rows - 1) {
+            local[y][x] = randPick(bloomChars, rng);
+          }
+        }
+
+        const centerChar = randPick(['*', 'O', '0', '@'], rng);
+        local[bloomY][cx] = centerChar;
+
+        const leafCount = 3 + Math.floor(rng() * 3);
+        for (let i = 0; i < leafCount; i++) {
+          const y = baseline - 2 - Math.floor((stemHeight * (i + 1)) / (leafCount + 1));
+          const dir = rng() > 0.5 ? -1 : 1;
+          const x = clamp(cx + dir * (2 + Math.floor(rng() * 4)), 0, cols - 1);
+          local[y][x] = randPick(leafSet, rng);
+          if (y + 1 < rows) {
+            local[y + 1][x] = randPick(leafSet, rng);
+          }
+        }
+
+        const stemDecor = Math.floor(rng() * 5);
+        for (let i = 0; i < stemDecor; i++) {
+          const x = clamp(cx + Math.floor(rng() * 3 - 1), 0, cols - 1);
+          const y = baseline - 1 - Math.floor(rng() * (stemHeight * 0.6));
+          if (y >= 0 && y < rows) {
+            local[y][x] = '*';
+          }
+        }
+
+        local.forEach((row, y) => {
+          row.forEach((ch, x) => {
+            if (ch === ' ') return;
+            const gx = originX + x;
+            const gy = originY + y;
+            if (gy >= 0 && gy < grid.length && gx >= 0 && gx < grid[0].length) {
+              grid[gy][gx] = ch;
+            }
+          });
+        });
+      }
+
+      function generateBouquet() {
+        const seed = randomSeed();
+        const rng = mulberry32(seed);
+        const canvasCols = 96;
+        const canvasRows = 34;
+        const flowers = 3 + Math.floor(rng() * 4);
+        const grid = Array.from({ length: canvasRows }, () => Array.from({ length: canvasCols }, () => ' '));
+
+        const header = `Bouquet ${String.fromCharCode(65 + Math.floor(rng() * 26))}${Math.floor(rng() * 9999)}`;
+
+        for (let i = 0; i < flowers; i++) {
+          const cols = 24 + Math.floor(rng() * 20);
+          const rows = 16 + Math.floor(rng() * 12);
+          const x = Math.floor(2 + rng() * (canvasCols - cols - 2));
+          const y = Math.floor(2 + rng() * (canvasRows - rows - 2));
+          drawFlower(grid, x, y, cols, rows, rng);
+        }
+
+        const art = [header, '', ...grid.map((row) => row.join(''))].join('\n').trimEnd();
+        artEl.textContent = art;
+      }
+
+      btn.addEventListener('click', generateBouquet);
+      generateBouquet();
+    </script>
+  </body>
+</html>

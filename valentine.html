@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will You Be My Valentine?</title>
+    <style>
+      :root {
+        --text: #111;
+        --muted: #666;
+        --yes: #111;
+        --no: #555;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Georgia', 'Times New Roman', serif;
+        background: #fff;
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+
+      .card {
+        width: min(92vw, 560px);
+        border: 1px solid #e6e6e6;
+        border-radius: 20px;
+        padding: clamp(1.5rem, 4vw, 3rem);
+        text-align: center;
+        background: #fff;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.04);
+      }
+
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.8rem, 5vw, 2.4rem);
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+
+      p {
+        margin: 0 0 1.6rem;
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 1.05rem;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: 1px solid #222;
+        background: #fff;
+        color: var(--text);
+        border-radius: 999px;
+        padding: 0.75rem 1.45rem;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: transform 150ms ease, opacity 150ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+      }
+
+      #yesBtn {
+        background: var(--yes);
+        color: #fff;
+      }
+
+      #yesBtn:hover {
+        background: #000;
+      }
+
+      #noBtn {
+        color: var(--no);
+      }
+
+      .tiny {
+        opacity: 0.85;
+      }
+
+      .status {
+        margin-top: 1.2rem;
+        min-height: 1.25rem;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .heart {
+        margin: 0.5rem auto 1.5rem;
+        width: 60px;
+        height: 60px;
+        color: #b01d3f;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main">
+      <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 21s-1-.9-2.72-2.48C5.4 13.36 2 10.28 2 6.64 2 3.59 4.58 1 7.63 1 9.59 1 11.28 2.06 12 3.45 12.72 2.06 14.41 1 16.37 1 19.42 1 22 3.59 22 6.64c0 3.64-3.4 6.72-7.28 11.88C13 20.1 12 21 12 21Z" />
+      </svg>
+      <h1>Will you be my Valentine?</h1>
+      <p>
+        I made this page because I wanted to ask you one very important question.
+      </p>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+
+      <div class="status" id="status"></div>
+    </main>
+
+    <script>
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      const status = document.getElementById('status');
+      let noScale = 1;
+      let clicks = 0;
+
+      noBtn.addEventListener('click', () => {
+        clicks += 1;
+        noScale *= 0.83;
+        if (noScale < 0.12) {
+          noScale = 0.12;
+        }
+
+        noBtn.style.transform = `scale(${noScale})`;
+
+        if (clicks === 1) {
+          status.textContent = "Aww, are you sure?";
+        } else if (clicks < 5) {
+          status.textContent = 'It gets easier to say yes!';
+        } else {
+          status.textContent = 'You are running out of room to say no 😄';
+        }
+      });
+
+      yesBtn.addEventListener('click', () => {
+        status.textContent = 'Yesss! I’m so happy 💛';
+        noBtn.disabled = true;
+        noBtn.classList.add('tiny');
+      });
+    </script>
+  </body>
+</html>

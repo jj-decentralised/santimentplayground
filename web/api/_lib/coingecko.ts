@@ -65,3 +65,80 @@ export async function fetchMarketCapsByIds(coinIds: string[], vsCurrency = "usd"
   return out;
 }
 
+export async function fetchSimplePricesByIds(
+  coinIds: string[],
+  vsCurrency = "usd",
+): Promise<Record<string, { price: number; lastUpdatedAtMs: number | null }>> {
+  const ids = [...new Set(coinIds.map((s) => s.trim()).filter(Boolean))];
+  if (ids.length === 0) return {};
+
+  const base = coingeckoBaseUrl();
+  const url = new URL(`${base}/simple/price`);
+  url.searchParams.set("ids", ids.join(","));
+  url.searchParams.set("vs_currencies", vsCurrency);
+  url.searchParams.set("include_last_updated_at", "true");
+
+  const payload = await fetchJson(url.toString());
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return {};
+
+  const out: Record<string, { price: number; lastUpdatedAtMs: number | null }> = {};
+  for (const id of ids) {
+    const row = (payload as any)[id];
+    const price = row?.[vsCurrency];
+    const lastUpdatedAt = row?.last_updated_at;
+    const lastUpdatedAtMs =
+      typeof lastUpdatedAt === "number" && Number.isFinite(lastUpdatedAt) ? Math.trunc(lastUpdatedAt * 1000) : null;
+    if (typeof price === "number" && Number.isFinite(price)) out[id] = { price, lastUpdatedAtMs };
+  }
+  return out;
+}
+
+export type MarketChartPoint = readonly [timestampMs: number, price: number];
+
+export async function fetchMarketChartPrices(coinId: string, vsCurrency = "usd", days: "max" | number = "max") {
+  const base = coingeckoBaseUrl();
+  const url = new URL(`${base}/coins/${encodeURIComponent(coinId)}/market_chart`);
+  url.searchParams.set("vs_currency", vsCurrency);
+  url.searchParams.set("days", String(days));
+
+  const payload = await fetchJson(url.toString(), 30_000);
+  const prices = (payload as any)?.prices;
+  if (!Array.isArray(prices)) return [] as MarketChartPoint[];
+
+  const out: MarketChartPoint[] = [];
+  for (const row of prices) {
+    const ts = row?.[0];
+    const price = row?.[1];
+    if (typeof ts === "number" && Number.isFinite(ts) && typeof price === "number" && Number.isFinite(price)) {
+      out.push([ts, price] as const);
+    }
+  }
+  return out;
+}
+
+export async function fetchMarketChartRangePrices(
+  coinId: string,
+  vsCurrency = "usd",
+  fromMs: number,
+  toMs: number,
+): Promise<MarketChartPoint[]> {
+  const base = coingeckoBaseUrl();
+  const url = new URL(`${base}/coins/${encodeURIComponent(coinId)}/market_chart/range`);
+  url.searchParams.set("vs_currency", vsCurrency);
+  url.searchParams.set("from", String(Math.floor(fromMs / 1000)));
+  url.searchParams.set("to", String(Math.floor(toMs / 1000)));
+
+  const payload = await fetchJson(url.toString(), 30_000);
+  const prices = (payload as any)?.prices;
+  if (!Array.isArray(prices)) return [];
+
+  const out: MarketChartPoint[] = [];
+  for (const row of prices) {
+    const ts = row?.[0];
+    const price = row?.[1];
+    if (typeof ts === "number" && Number.isFinite(ts) && typeof price === "number" && Number.isFinite(price)) {
+      out.push([ts, price] as const);
+    }
+  }
+  return out;
+}
